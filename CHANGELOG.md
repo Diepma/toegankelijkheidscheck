@@ -6,6 +6,16 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Er is een scherm. De startpagina zegt wat Toegankelijkheidscheck doet, of de server draait, en is er in het
+  Nederlands en het Engels; de taalkeuze zet de paginataal mee en wordt onthouden.
+  EN: There is a screen. The start page says what Toegankelijkheidscheck does and whether the server is running, in
+  Dutch and English; the language choice sets the page language and is remembered.
+- NL: Je kunt een URL invullen en een scan starten. Dit is nog een proef: er wordt niets echt opgehaald of getoetst, en
+  het scherm zegt dat ook. Een ongeldig adres krijgt een duidelijke melding bij het veld; start, voortgang en einde
+  worden voorgelezen aan wie een schermlezer gebruikt.
+  EN: You can enter a URL and start a scan. This is a preview: nothing is actually fetched or checked yet, and the screen
+  says so. An invalid address gets a clear message by the field; start, progress and end are read out to screen reader
+  users.
 - NL: De backend bestaat: `GET /api/health` meldt dat hij draait en welke versie het is.
   EN: The backend exists: `GET /api/health` says it is running and which version it is.
 - NL: Toegankelijkheidscheck werkt volgens C.R.I.S.S.P.: een werkafspraak (CLAUDE.md), een backlog met bevindingen,

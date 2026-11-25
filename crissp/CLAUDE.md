@@ -49,8 +49,10 @@ under the European Accessibility Act) and their content editors first; developer
   under coverage, spread over the workers) and `backend-lint` (ruff); under `app/frontend/` → `frontend` (`npm test`,
   Vitest). Notes and the backlog (`*.md`, `crissp/backlog/`) → nothing. Shared ground → the full run:
   `docker-compose.yml`, any `Dockerfile`, `requirements.txt`, `package-lock.json`.
-- **Today**: `backend`, `backend-lint` and the coverage gate run; `frontend` is skipped (`when`) until E1-F2-01 builds
-  it (F-01).
+- **Today**: `backend`, `backend-lint`, the coverage gate and `frontend` run. Node 24 comes from nvm (`~/.nvm`); the
+  frontend's tests include an axe check of every screen state in both languages (colour contrast needs a real browser).
+- **The URL screen is a preview** (D-11): it uses a simulated scan client and says so on screen, until E2-F1 and E2-F2
+  deliver the real scan; then the API client replaces it and the notice goes.
 - **Stand-ins**: the scan engine is tested only against the product's own fixed test pages (good and deliberately
   broken HTML), served by a local server inside the test run; never a real website. No real database: the tests'
   own PostgreSQL server, a database per worker.

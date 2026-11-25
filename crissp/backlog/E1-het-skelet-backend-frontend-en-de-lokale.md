@@ -46,7 +46,7 @@ Depends    E1-F1-01, D-04, D-05
 Why        Een startpagina in het Nederlands en Engels die zelf aan WCAG 2.2 AA voldoet, zodat elk later scherm op een
            toegankelijke basis staat.
 
-### E1-F2-01 · Vite + React + TypeScript-frontend achter nginx                           [todo] [S]
+### E1-F2-01 · Vite + React + TypeScript-frontend achter nginx                           [review] [S]
 Why        Er is nog geen frontend; de frontend-stap slaat zichzelf over (F-01).
 What       app/frontend/ met Vite, React, TypeScript, Vitest en Testing Library (npm test), package-lock.json, een
            Dockerfile die bouwt en met nginx serveert, nginx die /api naar de backend doorstuurt. Een startpagina met de
@@ -56,7 +56,7 @@ Done when  npm test is groen en de stap frontend verschijnt in crissp/check.sh -
 Tests      unit: startpagina met backend ok, met backend weg (foutmelding met role=status/alert)
 Depends    E1-F1-01
 
-### E1-F2-02 · Tweetaligheid NL/EN vanaf de eerste tekst                                 [todo] [S]
+### E1-F2-02 · Tweetaligheid NL/EN vanaf de eerste tekst                                 [review] [S]
 Why        Elke tekst moet in het Nederlands en Engels bestaan (D-07); dat later toevoegen is duurder.
 What       Een kleine vertaallaag (twee berichtbestanden nl en en), Nederlands als standaard, een taalkeuze die het
            lang-attribuut van html meezet en onthouden wordt.
