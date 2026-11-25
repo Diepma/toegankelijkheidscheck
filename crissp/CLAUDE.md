@@ -26,9 +26,10 @@ under the European Accessibility Act) and their content editors first; developer
   the criteria a machine cannot judge comes after. An automatic scan never says a page *complies*.
 - **The report** (D-06): in the app first, then a PDF export; an accessibility statement (the Digitoegankelijk model,
   status A–E) only once the manual checks exist.
-- **The parts** (D-09): `app/backend/` — Python 3.13, FastAPI, SQLAlchemy + Alembic on PostgreSQL, Playwright +
+- **The parts** (D-09, D-10): `app/backend/` — Python 3.15, FastAPI, SQLAlchemy + Alembic on PostgreSQL, Playwright +
   axe-core as the scan engine; `app/frontend/` — Vite, React, TypeScript, served by nginx that proxies `/api`;
-  `docker-compose.yml` — backend, frontend and PostgreSQL. None of it exists yet: epic E1 builds the skeleton.
+  `docker-compose.yml` — backend, frontend and PostgreSQL. The backend exists (E1-F1-01: `/api/health`); epic E1 builds
+  the rest of the skeleton.
 - **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8080`. There is no production and no
   cluster yet; going online is its own decision, after the SSRF guard (F-03) is in place.
 - **Languages** (D-07): every text a person reads exists in Dutch (the default) and English. Release notes in both.
@@ -48,8 +49,8 @@ under the European Accessibility Act) and their content editors first; developer
   under coverage, spread over the workers) and `backend-lint` (ruff); under `app/frontend/` → `frontend` (`npm test`,
   Vitest). Notes and the backlog (`*.md`, `crissp/backlog/`) → nothing. Shared ground → the full run:
   `docker-compose.yml`, any `Dockerfile`, `requirements.txt`, `package-lock.json`.
-- **Today**: no part exists yet, so every step is skipped (`when`) and a run is green with nothing to test. The steps
-  appear as E1 builds the parts (F-01).
+- **Today**: `backend`, `backend-lint` and the coverage gate run; `frontend` is skipped (`when`) until E1-F2-01 builds
+  it (F-01).
 - **Stand-ins**: the scan engine is tested only against the product's own fixed test pages (good and deliberately
   broken HTML), served by a local server inside the test run; never a real website. No real database: the tests'
   own PostgreSQL server, a database per worker.

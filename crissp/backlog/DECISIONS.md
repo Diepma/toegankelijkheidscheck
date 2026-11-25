@@ -18,3 +18,4 @@
 | ~~D-07~~ | Nederlands (standaard) en Engels; release notes in beide; UX-rapporten in het Nederlands — MarcelD volgt het advies | 2026-11-25 |
 | ~~D-08~~ | Voorlopig lokaal met Docker Compose; online is een later, eigen besluit na de SSRF-bescherming — MarcelD volgt het advies | 2026-11-25 |
 | ~~D-09~~ | Backend Python 3.13 + FastAPI + SQLAlchemy/Alembic op PostgreSQL, Playwright + axe-core; frontend Vite + React + TypeScript (Vitest, Testing Library) achter nginx — MarcelD volgt het advies | 2026-11-25 |
+| ~~D-10~~ | Python 3.15 voor de backend (venv, image python:3.15-slim, ruff py315); vervangt de 3.13 uit D-09 — MarcelD: "probeer 3.15", bewezen met wheels en groene tests | 2026-11-25 |

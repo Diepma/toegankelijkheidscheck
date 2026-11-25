@@ -10,7 +10,7 @@ Why        Een backend die antwoordt, met een database per testworker en een sca
 
 ### E1-F1-01 · FastAPI-backend met /api/health                                           [doing] [S]
 Why        Er is nog geen backend; crissp/check.sh slaat alles over en een groene run bewijst niets (F-01).
-What       app/backend/ met Python 3.13, FastAPI, requirements.txt en requirements-dev.txt (pytest, pytest-cov, pytest-
+What       app/backend/ met Python 3.15 (D-10), FastAPI, requirements.txt en requirements-dev.txt (pytest, pytest-cov, pytest-
            xdist, httpx, ruff), ruff-config, Dockerfile; GET /api/health geeft {"status":"ok"} en de versie uit VERSION.
 Done when  De stappen backend en backend-lint verschijnen in crissp/check.sh --plan en zijn groen; /api/health antwoordt
            200 met status en versie; het image bouwt.
