@@ -21,6 +21,6 @@
   {"match": "*/package-lock.json", "why": "the frontend's dependencies"}
  ],
  "notes": [],
- "setup": {"venvs": [], "npm": [], "needs": []},
+ "setup": {"venvs": ["app/backend"], "npm": [], "needs": []},
  "texts": {}
 }

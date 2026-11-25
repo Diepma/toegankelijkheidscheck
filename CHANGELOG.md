@@ -6,6 +6,8 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: De backend bestaat: `GET /api/health` meldt dat hij draait en welke versie het is.
+  EN: The backend exists: `GET /api/health` says it is running and which version it is.
 - NL: Toegankelijkheidscheck werkt volgens C.R.I.S.S.P.: een werkafspraak (CLAUDE.md), een backlog met bevindingen,
   besluiten en epics, en controles vóór elke release.
   EN: Toegankelijkheidscheck works the C.R.I.S.S.P. way: an agreement (CLAUDE.md), a backlog of findings, decisions and
