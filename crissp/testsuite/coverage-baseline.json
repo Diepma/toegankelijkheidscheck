@@ -1,0 +1,24 @@
+{
+ "accepted": [],
+ "commit": "870a4cfc712d644e2de719e87e85d326b9b36938",
+ "suites": {
+  "backend": {
+   "branch": 100.0,
+   "files": {
+    "app/backend/app/__init__.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/main.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/version.py": {
+     "branch": 100.0,
+     "line": 100.0
+    }
+   },
+   "line": 100.0
+  }
+ }
+}
