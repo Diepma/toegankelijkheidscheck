@@ -39,8 +39,9 @@ XL (split it before starting).
 ## Definition of done (every item, no exceptions)
 
 1. **Tested** — a test that failed without the change; new and changed code fully covered.
-   <!-- CRISSP: the coverage rule and the test command of this product. -->
-2. **Documented** — the docs say what changed. <!-- CRISSP: where (journeys, docs pages, help texts). -->
+   Coverage only goes up; new and changed lines fully covered (the coverage gate of `crissp/check.sh`).
+   Backend: pytest under coverage; frontend: `npm test` (Vitest).
+2. **Documented** — the docs say what changed. Journeys once there are screens; the help text per success criterion; `README.md`.
 3. **Safe** — nothing secret printed or stored in plain text; access changes need a person's yes.
-4. **Recorded** — release notes in the same piece of work. <!-- CRISSP: where release notes go. -->
+4. **Recorded** — release notes in the same piece of work. `CHANGELOG.md`, each line in Dutch and in English.
 5. **Reviewed** — the product owner has seen the result (`review` → `done`).

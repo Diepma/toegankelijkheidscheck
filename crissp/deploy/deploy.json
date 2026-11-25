@@ -1,6 +1,6 @@
 {
   "about": "The product's deploy settings, read by crissp/deploy.sh, crissp/testsuite/lib/deploy_plan.py and cluster_plan.py. These are neutral example values (reserved example names): a cluster deploy stops until they are filled in. Never a secret here: secrets live in the untracked .env.production.",
-  "product": "example",
+  "product": "Toegankelijkheidscheck",
   "compose": {
     "file": "docker-compose.yml",
     "url": "http://127.0.0.1:{port}",

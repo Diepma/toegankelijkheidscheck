@@ -4,10 +4,17 @@
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
-<!-- CRISSP: the real open choices found while reading the repository (each with options and a recommendation). -->
 
 ## Taken
 
 | # | Decision | Date |
 |---|---|---|
 | ~~D-01~~ | Toegankelijkheidscheck works the **C.R.I.S.S.P.** way ([CRISSP.md](../CRISSP.md)): findings, decisions, epics, a failing test first, one commit per item, release notes, the certificate before a deploy. | 2026-11-25 |
+| ~~D-02~~ | Eén URL eerst; daarna een site-crawl (zelfde domein, paginalimiet, robots.txt) en geüploade HTML; pdf geparkeerd — MarcelD volgt het advies | 2026-11-25 |
+| ~~D-03~~ | Organisaties die moeten voldoen (Digitoegankelijk-register, EAA) en hun redacteuren eerst; ontwikkelaars tweede, met de technische details één uitklapper verder — MarcelD volgt het advies | 2026-11-25 |
+| ~~D-04~~ | WCAG 2.2 niveau A + AA, met per succescriterium het EN 301 549-artikel — MarcelD volgt het advies | 2026-11-25 |
+| ~~D-05~~ | Automatisch eerst (axe-core in Chromium via Playwright), daarna een begeleide handmatige checklist; nooit 'voldoet' op basis van alleen een automatische scan — MarcelD volgt het advies | 2026-11-25 |
+| ~~D-06~~ | Rapport in de app eerst, dan pdf-export; de toegankelijkheidsverklaring pas na de handmatige checks — MarcelD volgt het advies | 2026-11-25 |
+| ~~D-07~~ | Nederlands (standaard) en Engels; release notes in beide; UX-rapporten in het Nederlands — MarcelD volgt het advies | 2026-11-25 |
+| ~~D-08~~ | Voorlopig lokaal met Docker Compose; online is een later, eigen besluit na de SSRF-bescherming — MarcelD volgt het advies | 2026-11-25 |
+| ~~D-09~~ | Backend Python 3.13 + FastAPI + SQLAlchemy/Alembic op PostgreSQL, Playwright + axe-core; frontend Vite + React + TypeScript (Vitest, Testing Library) achter nginx — MarcelD volgt het advies | 2026-11-25 |

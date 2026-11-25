@@ -45,7 +45,22 @@ button, chip, cell or panel, and nothing is cut off without a way to read it.
 A dialog (and a menu or panel that lies over content) has a solid, opaque surface, so what is behind it never shows
 through its text; the content behind is dimmed by the backdrop, not by the dialog.
 
-## 8. Accessible by default
+## 8. We practise what we check
 
-Text contrast meets WCAG 2.2 AA in both themes, every control can be reached and used with the keyboard and has a
-visible focus, tap targets on a phone are at least 44 × 44 points, and nothing is said by colour alone.
+Toegankelijkheidscheck meets WCAG 2.2 AA itself, in both themes and both languages: text contrast, every control
+reachable and usable with the keyboard with a visible focus, a heading outline a screen reader can follow, status
+changes (a scan starts, progresses, finishes, fails) announced, tap targets on a phone at least 44 × 44 points, text
+that reflows at 200% and 400% zoom without loss, and nothing said by colour alone (an issue's severity has a word and
+an icon, not only red).
+
+## 9. Honest about what was checked
+
+A result never claims more than was checked. An automatic scan shows what it found, what it could not judge and what
+a person still has to check; the words *voldoet*, *compliant* or a pass mark never appear on the strength of an
+automatic scan alone. Every issue names its success criterion and EN 301 549 clause, so it can be traced.
+
+## 10. The editor first, the developer one fold away
+
+Every issue says in plain words what is wrong, who is hindered by it and how to fix it, and whether it is something an
+editor can fix (a text, an image, a link) or one for the developer. The rule, the selector and the HTML fragment are
+one fold away, never missing.

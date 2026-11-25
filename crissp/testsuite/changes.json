@@ -2,6 +2,10 @@
   "about": "Every change with its proof, one entry each: {id, title, problem, fix, sources: [{file, symbol}], tests: [test refs]}. A source's symbol is a line of the fix to show (\"def total(\"); a file without one is shown from the top, a folder by its files. The dashboard shows each change with its code and whether its tests pass.",
   "changes": [],
   "gaps": [
-    "CRISSP: what the tests of Toegankelijkheidscheck do not prove yet, one sentence each (an honest list is never empty)."
+    "There is no product code yet: every step is skipped, so a green run proves only that the checks themselves work.",
+    "Nothing yet proves that the scan engine finds the WCAG issues it should, or reports none where there are none.",
+    "Nothing yet proves that a typed-in URL cannot reach private, loopback or link-local addresses (SSRF).",
+    "Nothing yet proves that every text a person reads exists in Dutch and in English.",
+    "Nothing yet proves that Toegankelijkheidscheck itself meets WCAG 2.2 AA."
   ]
 }

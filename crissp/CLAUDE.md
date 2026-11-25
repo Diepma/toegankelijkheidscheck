@@ -14,9 +14,27 @@ in `.mcp.json`) instead of reading the backlog files; write findings, decisions,
   at the root that runs them together locally. The first PBIs build that skeleton; the UX suite walks it once it runs.
   A design before then is `crissp ux --propose <walk>`; `crissp/uxsuite/` holds only its configuration.
 
-<!-- CRISSP: what the product is in two sentences, who uses it; the parts of the repository (apps, packages, charts)
-with their stack; where it runs (production URL, cluster and namespace); the languages its texts are in; words the
-product always or never uses. -->
+Toegankelijkheidscheck checks web pages against WCAG 2.2 level A and AA and says, in plain words, what is wrong,
+for whom it is a problem and how to fix it, with the matching EN 301 549 clause for every success criterion (D-04). It
+is for organisations that must comply (government bodies with an entry in the Digitoegankelijk register, companies
+under the European Accessibility Act) and their content editors first; developers second, with the technical detail
+(rule, selector, HTML fragment) one fold away (D-03).
+
+- **What it checks** (D-02): one URL first; a crawl of one site (same domain, a page limit, `robots.txt`) next; uploaded
+  HTML with the same engine. PDF is parked.
+- **How** (D-05): automatic checks with axe-core in a real Chromium (Playwright) first; a guided manual checklist for
+  the criteria a machine cannot judge comes after. An automatic scan never says a page *complies*.
+- **The report** (D-06): in the app first, then a PDF export; an accessibility statement (the Digitoegankelijk model,
+  status A–E) only once the manual checks exist.
+- **The parts** (D-09): `app/backend/` — Python 3.13, FastAPI, SQLAlchemy + Alembic on PostgreSQL, Playwright +
+  axe-core as the scan engine; `app/frontend/` — Vite, React, TypeScript, served by nginx that proxies `/api`;
+  `docker-compose.yml` — backend, frontend and PostgreSQL. None of it exists yet: epic E1 builds the skeleton.
+- **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8080`. There is no production and no
+  cluster yet; going online is its own decision, after the SSRF guard (F-03) is in place.
+- **Languages** (D-07): every text a person reads exists in Dutch (the default) and English. Release notes in both.
+- **Words**: *succescriterium / success criterion*, *bevinding / issue*, *scan*, *handmatige check / manual check*.
+  Never *compliant*, *voldoet* or *100% toegankelijk* on the strength of an automatic scan alone; never a score that
+  suggests a page passes WCAG when only machines looked at it.
 
 ## Testing — the product owner drives, never on a schedule
 
@@ -26,10 +44,15 @@ product always or never uses. -->
 | `crissp/check.sh` | Runs only what the changes can affect, then moves the release certificate to this commit |
 | `crissp/check-all.sh` | The full run |
 
-<!-- CRISSP: what crissp/check.sh runs per kind of change (notes → nothing; each part → its suites); what counts as shared
-ground (→ the full run); the test runners of each part as they exist today; the stand-ins the tests use instead of
-real services. Until the guards exist (template/testsuite), name the commands that do exist and add the missing
-guards as findings. -->
+- **What `crissp/check.sh` runs** (`crissp/testsuite/suites.json`): a change under `app/backend/` → `backend` (pytest
+  under coverage, spread over the workers) and `backend-lint` (ruff); under `app/frontend/` → `frontend` (`npm test`,
+  Vitest). Notes and the backlog (`*.md`, `crissp/backlog/`) → nothing. Shared ground → the full run:
+  `docker-compose.yml`, any `Dockerfile`, `requirements.txt`, `package-lock.json`.
+- **Today**: no part exists yet, so every step is skipped (`when`) and a run is green with nothing to test. The steps
+  appear as E1 builds the parts (F-01).
+- **Stand-ins**: the scan engine is tested only against the product's own fixed test pages (good and deliberately
+  broken HTML), served by a local server inside the test run; never a real website. No real database: the tests'
+  own PostgreSQL server, a database per worker.
 
 - **Commit first**: the scripts test what is committed. **One run at a time.**
 - Tests never read a developer `.env`, never touch a real database, real AI keys or real identity providers.
@@ -39,8 +62,13 @@ guards as findings. -->
 
 ## Releasing — nothing goes to production untested
 
-<!-- CRISSP: how a release happens today (deploy script, images, registry, helm chart), the release gate it needs,
-where release notes go (and in which languages), the version scheme. -->
+- **Today**: there is no release. The product runs locally (`docker compose up`); `crissp deploy` without a flag
+  rebuilds the Compose services once they exist. The cluster half of `crissp/deploy/deploy.json` keeps its example
+  values on purpose, so a cluster deploy stops (D-08).
+- **The gate**: a green `crissp/check-all.sh` (at most 7 days old) and a green `crissp/check.sh` for every change since,
+  on exactly the commit, on a clean tree.
+- **Release notes**: `CHANGELOG.md`, newest first, one entry per version, each line in Dutch and in English
+  (D-07). The version is in `VERSION` (semantic versioning: 0.x while the skeleton and the first scan are built).
 
 - Deploy only when the product owner asks. Never edit the tree while a deploy or a check run is busy.
 - **Release notes are Claude's job, always, without asking**, in the same piece of work as the change.
@@ -48,9 +76,13 @@ where release notes go (and in which languages), the version scheme. -->
 
 ## Security
 
-<!-- CRISSP: what never goes into git or an image for this product (secrets, dumps, customer data, uploads, local
-storage); where secrets live instead; what needs a person's yes (access changes, keys, public access); the trust
-lines that need a security test. -->
+- **Never in git or an image**: `.env` files, keys, scan results of other people's sites, uploaded HTML, database
+  dumps (the root `.gitignore` covers them). Secrets live in an untracked `.env` (later `.env.production`).
+- **The trust line that matters most**: the backend fetches URLs a person types in. Before anything is reachable by
+  others, it refuses private, loopback and link-local addresses, other schemes than `http(s)` and redirects that lead
+  there, with a time and size limit — each proven by a security test (F-03).
+- Scanned pages are untrusted: their HTML is never rendered unescaped in the frontend or a report (a security test).
+- **A person's yes**: making the app reachable from outside this machine, any key, any public access.
 
 ## Fixing — every fix proves itself
 
@@ -62,8 +94,12 @@ lines that need a security test. -->
 
 ## Documentation
 
-<!-- CRISSP: where the documentation lives and how it is made (journeys that are tests and docs at once, when the
-template's testsuite is in place); what may never appear in public docs (real data, customer names). -->
+- `README.md` says what the product is and how to start it (F-05). Journeys (`crissp/testsuite/journeys/`) become
+  the user documentation once the frontend has screens: every journey is a test and a page, in Dutch and English.
+- Help texts per success criterion (what it means, who is hindered, how to fix it) live in the product itself, in both
+  languages, and are tested for completeness.
+- Never in docs or screenshots: scans of real third-party sites or customer names; journeys scan the product's own
+  test pages.
 
 ## The backlog
 

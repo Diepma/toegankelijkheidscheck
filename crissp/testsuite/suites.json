@@ -1,13 +1,13 @@
 {
- "$comment": "CRISSP: the parts of Toegankelijkheidscheck: what every run, crissp/check.sh's map and the dashboard are made of. By default the backend is app/backend, the frontend app/frontend, and docker-compose.yml at the root runs them together; a step exists once its part does (`when`); a parallel step spreads its tests over the workers this machine has. crissp/testsuite/lib/project.py says what each field means; python3 crissp/testsuite/lib/project.py check says what is wrong.",
+ "$comment": "The parts of Toegankelijkheidscheck: what every run, crissp/check.sh's map and the dashboard are made of. By default the backend is app/backend, the frontend app/frontend, and docker-compose.yml at the root runs them together; a step exists once its part does (`when`); crissp/testsuite/lib/project.py says what each field means; python3 crissp/testsuite/lib/project.py check says what is wrong.",
  "product": "Toegankelijkheidscheck",
  "steps": [
-  {"key": "backend", "label": "CRISSP: the backend's tests (pytest under coverage)", "dir": "app/backend",
+  {"key": "backend", "label": "Backend — API and scan engine (pytest under coverage)", "dir": "app/backend",
    "run": "covered tests", "seconds": 20, "gate": true, "sources": ["app/backend"], "omit": ["*/tests/*"],
-   "when": "app/backend", "parallel": true},
-  {"key": "backend-lint", "label": "CRISSP: the backend's lint (ruff)", "dir": "app/backend",
+   "when": "app/backend"},
+  {"key": "backend-lint", "label": "Backend — lint (ruff)", "dir": "app/backend",
    "run": "py -m ruff check --no-cache .", "seconds": 3, "when": "app/backend"},
-  {"key": "frontend", "label": "CRISSP: the frontend's tests", "dir": "app/frontend", "run": "npm test",
+  {"key": "frontend", "label": "Frontend — Vitest", "dir": "app/frontend", "run": "npm test",
    "seconds": 20, "when": "app/frontend/package.json"}
  ],
  "paths": [

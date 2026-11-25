@@ -1,8 +1,18 @@
 # Release notes
 
-What changed for the people who use Toegankelijkheidscheck, newest first. One entry per version (the version is in `VERSION`).
+Wat er veranderde voor de mensen die Toegankelijkheidscheck gebruiken, nieuwste eerst; elke regel in het Nederlands en
+in het Engels. / What changed for the people who use Toegankelijkheidscheck, newest first; every line in Dutch and in
+English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
-- Toegankelijkheidscheck works the C.R.I.S.S.P. way: an agreement (CLAUDE.md), a backlog of findings, decisions and epics, and
-  checks before every release.
+- NL: Toegankelijkheidscheck werkt volgens C.R.I.S.S.P.: een werkafspraak (CLAUDE.md), een backlog met bevindingen,
+  besluiten en epics, en controles vóór elke release.
+  EN: Toegankelijkheidscheck works the C.R.I.S.S.P. way: an agreement (CLAUDE.md), a backlog of findings, decisions and
+  epics, and checks before every release.
+- NL: De koers ligt vast: Toegankelijkheidscheck toetst webpagina's aan WCAG 2.2 AA met de artikelen uit EN 301 549,
+  eerst automatisch voor één URL, in het Nederlands en het Engels, lokaal met Docker. Een automatische scan zegt nooit
+  dat een pagina voldoet.
+  EN: The course is set: Toegankelijkheidscheck checks web pages against WCAG 2.2 AA with the EN 301 549 clauses,
+  automatically for one URL first, in Dutch and English, locally with Docker. An automatic scan never says a page
+  complies.

@@ -4,7 +4,8 @@ The agreement is **crissp/CLAUDE.md**: read it first, it applies to every agent.
 working as an agent next to the main session.
 
 - You work in your own git worktree, on one part. Run that part's tests before you report.
-  <!-- CRISSP: the test command of each part. -->
+  Backend: `cd app/backend && .venv/bin/python -m pytest` and `.venv/bin/python -m ruff check .`;
+  frontend: `cd app/frontend && npm test`. Never scan a real website from a test: use the fixed test pages.
 - Every fix starts with a test that fails without it. Commit per finding or item (`F-xx: …`) with what was wrong,
   how it was fixed and the proof.
 - Never edit `crissp/backlog/`, the release notes or the version: the main session keeps those, after review.
