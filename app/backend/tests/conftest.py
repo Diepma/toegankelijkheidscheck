@@ -78,17 +78,6 @@ def db_session(database_url):
 # --- The scan engine: the product's own test pages on a local server, never a real website -----------------------
 
 PAGES = Path(__file__).resolve().parent / "pages"
-# Chromium's system libraries (libnss3, libasound2, …) unpacked without root, when the machine lacks them (F-16).
-SYSTEM_LIBS = Path(os.environ.get("PLAYWRIGHT_SYSTEM_LIBS", "~/.cache/ms-playwright/system-libs/root")).expanduser()
-
-
-def _use_unpacked_system_libs() -> None:
-    lib = SYSTEM_LIBS / "usr/lib/x86_64-linux-gnu"
-    if lib.is_dir():
-        current = os.environ.get("LD_LIBRARY_PATH", "")
-        if str(lib) not in current.split(":"):
-            os.environ["LD_LIBRARY_PATH"] = f"{lib}:{current}" if current else str(lib)
-
 
 class Decoy(http.server.ThreadingHTTPServer):
     """A lure on 127.0.0.2 that stands in for an internal service: no scan may ever reach it."""
@@ -201,7 +190,6 @@ def _decoy_starts_clean(request):
 @pytest.fixture(scope="session")
 def test_pages(decoy):
     """The test pages on http://127.0.0.1:<port>/, for this worker only."""
-    _use_unpacked_system_libs()
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _pages_handler(decoy))
     server.daemon_threads = True
     thread = threading.Thread(target=server.serve_forever, daemon=True)
