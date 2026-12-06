@@ -28,7 +28,7 @@ export const en: Record<MessageKey, string> = {
   "scan.done.body": "Scanned: {url}",
   "scan.done.issues": "Issues found: {issues}",
   "scan.done.criteria": "Success criteria with an issue: {criteria}",
-  "scan.done.review": "Still to be checked by a person: {review}",
+  "scan.done.review": "Success criteria a person still has to check: {review}",
   "scan.done.none":
     "The automatic scan found no issues. That does not mean the page is accessible: a machine finds only some of them.",
   "scan.done.report": "The full report, with an explanation and a fix for every issue, comes in a later version.",

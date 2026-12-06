@@ -6,6 +6,14 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Bij elk van de 55 succescriteria staat in gewone taal wat het betekent, wie erdoor gehinderd wordt, hoe je het
+  oplost en of het meestal werk is voor de redacteur of de ontwikkelaar, in het Nederlands en het Engels. Elke scan
+  noemt alle criteria waar de machine niets vond als 'nog door een persoon te checken', met de reden: de machine kan
+  het niet toetsen, toetst maar een deel, of twijfelde. Geen criterium wordt op grond van de scan als goed getoond.
+  EN: Each of the 55 success criteria explains in plain words what it means, who is hindered, how to fix it and
+  whether it is usually work for the content editor or the developer, in Dutch and English. Every scan lists all
+  criteria where the machine found nothing as 'still to be checked by a person', with the reason: the machine cannot
+  test it, tests only part of it, or was unsure. No criterion is shown as fine on the strength of the scan.
 - NL: Elke bevinding is herleidbaar naar de norm: de scan kent alle 55 succescriteria van WCAG 2.2 A en AA, met hun
   naam in het Nederlands (de geautoriseerde vertaling) en het Engels, het artikel in EN 301 549 en of het criterium al
   in WCAG 2.1 stond of nieuw is in 2.2. Voor de zes nieuwe criteria staat erbij dat EN 301 549 ze nog niet kent.

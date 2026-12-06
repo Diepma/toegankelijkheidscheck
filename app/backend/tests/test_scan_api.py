@@ -324,3 +324,36 @@ def test_the_result_names_each_criterion_with_its_names_level_and_en_301_549_cla
          "name": {"nl": "Grootte van het aanwijsgebied (minimum)", "en": "Target Size (Minimum)"},
          "en301549": None, "wcag": "2.2"},
     ]
+
+
+def test_every_result_lists_what_a_person_still_has_to_check(test_pages, test_policy):
+    def fake_scan(url, policy):
+        return engine.ScanResult(
+            url=url,
+            violations=(engine.Finding("image-alt", ("1.1.1",), "critical", "Images", ()),),
+            needs_review=(engine.Finding("color-contrast", ("1.4.3",), None, "Contrast", ()),),
+        )
+
+    runner = scans.Runner(policy=test_policy, scan=fake_scan)
+    client = _client(runner)
+    scan_id = client.post("/api/scans", json={"url": f"{test_pages}/good.html"}).json()["id"]
+    runner.run_one(scan_id)
+    to_check = client.get(f"/api/scans/{scan_id}").json()["result"]["to_check"]
+    why = {entry["number"]: entry["why"] for entry in to_check}
+    # Every criterion without an automatic finding still needs a person; one with a finding is in the issues.
+    assert len(to_check) == 54
+    assert "1.1.1" not in why
+    assert why["1.4.3"] == "axe_unsure"
+    assert why["4.1.2"] == "partly_tested"
+    assert why["2.4.7"] == "not_tested"
+    assert [entry["number"] for entry in to_check][:2] == ["1.2.1", "1.2.2"]
+    assert to_check[0]["name"] == {"nl": "Louter-geluid en louter-videobeeld (vooraf opgenomen)",
+                                   "en": "Audio-only and Video-only (Prerecorded)"}
+
+
+def test_a_clean_scan_still_lists_all_55_criteria_to_check(test_pages, test_policy):
+    runner = scans.Runner(policy=test_policy, scan=lambda url, policy: _empty_result(url))
+    client = _client(runner)
+    scan_id = client.post("/api/scans", json={"url": f"{test_pages}/good.html"}).json()["id"]
+    runner.run_one(scan_id)
+    assert len(client.get(f"/api/scans/{scan_id}").json()["result"]["to_check"]) == 55

@@ -129,7 +129,7 @@ describe("the URL form", () => {
     expect(screen.getByRole("heading", { name: "Scan klaar" })).toHaveFocus();
     expect(screen.getByText("Problemen gevonden: 3")).toBeInTheDocument();
     expect(screen.getByText("Succescriteria met een probleem: 1.1.1, 1.4.3")).toBeInTheDocument();
-    expect(screen.getByText("Nog door een persoon te checken: 2")).toBeInTheDocument();
+    expect(screen.getByText("Succescriteria die een persoon nog moet checken: 2")).toBeInTheDocument();
 
     await user.keyboard("{Tab}{Enter}");
     expect(screen.getByRole("textbox")).toHaveValue("");

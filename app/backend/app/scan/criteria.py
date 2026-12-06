@@ -213,6 +213,23 @@ def _sort_key(number: str) -> tuple[int, ...]:
     return tuple(int(part) for part in number.split("."))
 
 
+def to_check(violated: Iterable[str], unsure: Iterable[str]) -> list[dict]:
+    """Every criterion without an automatic finding, in WCAG order, with why a person still has to check it: axe
+    could not decide (axe_unsure), axe tests only part of it (partly_tested) or axe cannot test it (not_tested).
+    A scan never shows a criterion as passed."""
+    violated, unsure = set(violated), set(unsure)
+    return [
+        {
+            "number": number,
+            "level": criterion.level,
+            "name": {"nl": criterion.name_nl, "en": criterion.name_en},
+            "why": "axe_unsure" if number in unsure else "partly_tested" if criterion.axe else "not_tested",
+        }
+        for number, criterion in CRITERIA.items()
+        if number not in violated
+    ]
+
+
 def views(numbers: Iterable[str]) -> list[dict]:
     """The criteria among `numbers`, in WCAG order, as the API shows them."""
     return [CRITERIA[number].view() for number in sorted(set(numbers) & set(CRITERIA), key=_sort_key)]

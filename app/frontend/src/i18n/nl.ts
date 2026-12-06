@@ -26,7 +26,7 @@ export const nl = {
   "scan.done.body": "Gescand: {url}",
   "scan.done.issues": "Problemen gevonden: {issues}",
   "scan.done.criteria": "Succescriteria met een probleem: {criteria}",
-  "scan.done.review": "Nog door een persoon te checken: {review}",
+  "scan.done.review": "Succescriteria die een persoon nog moet checken: {review}",
   "scan.done.none":
     "De automatische scan vond geen problemen. Dat zegt niet dat de pagina toegankelijk is: een machine vindt maar een deel.",
   "scan.done.report": "Het volledige rapport, met per probleem uitleg en een oplossing, komt in een volgende versie.",

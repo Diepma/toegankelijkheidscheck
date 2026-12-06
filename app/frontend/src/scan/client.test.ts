@@ -34,6 +34,7 @@ describe("the scan client against the API", () => {
               { rule: "role-img-alt", criteria: ["1.1.1"] },
             ],
             needs_review: [{ rule: "x", criteria: [] }],
+            to_check: [{ number: "1.2.1" }, { number: "2.4.7" }, { number: "4.1.3" }],
             blocked: [],
           },
         },
@@ -49,7 +50,7 @@ describe("the scan client against the API", () => {
     expect(api.calls.slice(1).map((call) => call.url)).toEqual(Array(4).fill("/api/scans/7"));
     // Every step is announced once, not at every poll.
     expect(steps).toEqual(["queued", "running"]);
-    expect(summary).toEqual({ issues: 3, criteria: ["1.1.1", "1.4.3"], needsReview: 1 });
+    expect(summary).toEqual({ issues: 3, criteria: ["1.1.1", "1.4.3"], needsReview: 3 });
   });
 
   it("passes on a refused address as a refusal of the field, with the server's reason", async () => {

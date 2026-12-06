@@ -7,7 +7,8 @@ export type ScanStep = "queued" | "running";
 /** A text from the server, in both languages (D-07). */
 export type Localized = { nl: string; en: string };
 
-/** What the screen shows when a scan is done, until the report screen (E2-F3-02) exists. */
+/** What the screen shows when a scan is done, until the report screen (E2-F3-02) exists. needsReview counts the
+ * success criteria a person still has to check (the result's to_check, E2-F2-03). */
 export type ScanSummary = { issues: number; criteria: string[]; needsReview: number };
 
 /** A scan that did not go: refused (the address, shown by the field) or failed, with the server's explanation. */
@@ -31,7 +32,7 @@ type ScanView = {
   status?: string;
   reason?: string;
   message?: Localized;
-  result?: { violations?: Finding[]; needs_review?: Finding[] };
+  result?: { violations?: Finding[]; to_check?: { number: string }[] };
 };
 
 function failure(body: ScanView, refused: boolean): Error {
@@ -46,7 +47,7 @@ export function summarize(result: ScanView["result"]): ScanSummary {
   const criteria = [...new Set(violations.flatMap((finding) => finding.criteria ?? []))].sort((a, b) =>
     a.localeCompare(b, "en", { numeric: true }),
   );
-  return { issues: violations.length, criteria, needsReview: (result?.needs_review ?? []).length };
+  return { issues: violations.length, criteria, needsReview: (result?.to_check ?? []).length };
 }
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));

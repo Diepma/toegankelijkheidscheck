@@ -61,6 +61,10 @@ def result_json(result: ScanResult) -> dict[str, Any]:
         "criteria": criteria.views(
             number for finding in result.violations + result.needs_review for number in finding.criteria
         ),
+        "to_check": criteria.to_check(
+            (number for finding in result.violations for number in finding.criteria),
+            (number for finding in result.needs_review for number in finding.criteria),
+        ),
     }
 
 

@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from app import db, scans, version
 from app.models import Scan
-from app.scan import urlguard
+from app.scan import criteria, helptext, urlguard
 
 
 class StartScan(BaseModel):
@@ -63,6 +63,24 @@ def create_app(runner: scans.Runner | None = None, rate_limit: scans.RateLimit |
         runner.submit(scan_id)
         return JSONResponse(
             {"id": scan_id, "status": scans.QUEUED}, status_code=202, headers={"Location": f"/api/scans/{scan_id}"}
+        )
+
+    @app.get("/api/criteria")
+    def norm() -> JSONResponse:
+        """The 55 success criteria with their help, for the report (E2-F3-02); the same for every scan."""
+        return JSONResponse(
+            {
+                "sources": criteria.SOURCES,
+                "criteria": [
+                    {
+                        **criterion.view(),
+                        "axe": "partly" if criterion.axe else "no",
+                        "role": helptext.HELP[number].role,
+                        "help": helptext.HELP[number].view(),
+                    }
+                    for number, criterion in criteria.CRITERIA.items()
+                ],
+            }
         )
 
     @app.get("/api/scans/{scan_id}")
