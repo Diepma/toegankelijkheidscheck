@@ -1,6 +1,6 @@
 {
  "accepted": [],
- "commit": "ae139b3ec141929fdd529fda84840be5a8f3cf62",
+ "commit": "5bbdd8c7cf73b5788030a7f40238ccb3f02cfa25",
  "suites": {
   "backend": {
    "branch": 100.0,
@@ -18,6 +18,14 @@
      "line": 100.0
     },
     "app/backend/app/models.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/scan/__init__.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/scan/engine.py": {
      "branch": 100.0,
      "line": 100.0
     },
