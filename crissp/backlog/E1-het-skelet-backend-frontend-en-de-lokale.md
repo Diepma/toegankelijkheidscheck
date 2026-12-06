@@ -28,7 +28,7 @@ Tests      unit: isolatie tussen workers (een rij in gw0 is niet zichtbaar in gw
            met en zonder database
 Depends    E1-F1-01
 
-### E1-F1-03 · Scanmotor-proef: axe-core in Chromium op eigen testpagina's               [doing] [M]
+### E1-F1-03 · Scanmotor-proef: axe-core in Chromium op eigen testpagina's               [review] [M]
 Why        Voordat er een scherm is, moet bewezen zijn dat de motor WCAG-problemen vindt en geen valse meldingen geeft
            op een goede pagina (F-04).
 What       Een module die met Playwright (Chromium, headless, gesandboxed) een pagina opent, axe-core met de tags
