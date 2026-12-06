@@ -2,9 +2,9 @@ import { BackendStatus } from "./components/BackendStatus";
 import { LanguageSwitch } from "./components/LanguageSwitch";
 import { ScanForm } from "./components/ScanForm";
 import { useI18n } from "./i18n";
-import { simulatedScanClient, type ScanClient } from "./scan/client";
+import { apiScanClient, type ScanClient } from "./scan/client";
 
-const defaultClient = simulatedScanClient();
+const defaultClient = apiScanClient();
 
 export function App({ scanClient = defaultClient }: { scanClient?: ScanClient }) {
   const { t } = useI18n();

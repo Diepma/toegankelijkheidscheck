@@ -47,7 +47,6 @@ h1 { font-size: 2rem; line-height: 1.2; margin: 2rem 0 .5rem; }
 .tagline { color: var(--muted); margin-top: 0; }
 .scan { background: var(--panel); padding: 1.25rem; border-radius: .5rem; margin: 2rem 0; }
 .scan h2 { margin-top: 0; font-size: 1.35rem; }
-.pilot { border-left: 4px solid var(--focus); padding-left: .75rem; }
 label { display: block; font-weight: 600; }
 .hint { margin: .15rem 0 .5rem; color: var(--muted); }
 .row { display: flex; gap: .5rem; flex-wrap: wrap; }

@@ -13,8 +13,6 @@ export const en: Record<MessageKey, string> = {
   "backend.ok": "The server is running (version {version}).",
   "backend.down": "The server cannot be reached. Try again in a few minutes.",
   "scan.heading": "Check a page",
-  "scan.pilot":
-    "Preview: nothing is actually scanned yet. This screen shows how a scan goes; the real scan comes in a later version.",
   "scan.url.label": "Address of the page (URL)",
   "scan.url.hint": "For example https://www.example.com/contact",
   "scan.submit": "Start scan",
@@ -23,12 +21,17 @@ export const en: Record<MessageKey, string> = {
   "scan.error.scheme": "Only addresses that start with http:// or https:// can be checked.",
   "scan.error.failed": "The scan failed. Please try again.",
   "scan.progress.started": "Scan started for {url}.",
-  "scan.progress.fetching": "Fetching the page…",
-  "scan.progress.checking": "Checking the page against WCAG 2.2…",
-  "scan.done.heading": "Preview scan finished",
-  "scan.done.announce": "Preview scan finished for {url}.",
-  "scan.done.body":
-    "This was a preview: {url} was not actually fetched or checked. The report with the issues comes once the real scan exists.",
+  "scan.progress.queued": "The scan is waiting in the queue…",
+  "scan.progress.running": "Fetching the page and checking it against WCAG 2.2…",
+  "scan.done.heading": "Scan finished",
+  "scan.done.announce": "Scan finished for {url}. Issues found: {issues}.",
+  "scan.done.body": "Scanned: {url}",
+  "scan.done.issues": "Issues found: {issues}",
+  "scan.done.criteria": "Success criteria with an issue: {criteria}",
+  "scan.done.review": "Still to be checked by a person: {review}",
+  "scan.done.none":
+    "The automatic scan found no issues. That does not mean the page is accessible: a machine finds only some of them.",
+  "scan.done.report": "The full report, with an explanation and a fix for every issue, comes in a later version.",
   "scan.done.again": "Check another page",
   "scan.limit":
     "An automatic scan finds only some of the problems. What a machine cannot judge must be checked by a person.",

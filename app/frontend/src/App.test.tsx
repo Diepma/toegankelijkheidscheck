@@ -2,25 +2,33 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
 import { I18nProvider } from "./i18n";
-import type { ScanClient, ScanStep } from "./scan/client";
+import { ScanFailed, type ScanClient, type ScanStep, type ScanSummary } from "./scan/client";
 import { axeViolations } from "./test/axe";
 
 /** A scan the test finishes by hand, so every state can be looked at. */
+const found: ScanSummary = { issues: 3, criteria: ["1.1.1", "1.4.3"], needsReview: 2 };
+
 function manualClient() {
-  let finish!: () => void;
-  let fail!: () => void;
+  let finish!: (summary: ScanSummary) => void;
+  let fail!: (error: Error) => void;
   let step!: (s: ScanStep) => void;
   const client: ScanClient = {
-    simulated: true,
     scan: (_url, onStep) =>
-      new Promise<void>((resolve, reject) => {
+      new Promise<ScanSummary>((resolve, reject) => {
         step = onStep;
         finish = resolve;
-        fail = () => reject(new Error("boom"));
+        fail = reject;
       }),
   };
-  return { client, finish: () => act(() => finish()), fail: () => act(() => fail()), step: (s: ScanStep) => act(() => step(s)) };
+  return {
+    client,
+    finish: (summary: ScanSummary = found) => act(() => finish(summary)),
+    fail: (error: Error = new Error("boom")) => act(() => fail(error)),
+    step: (s: ScanStep) => act(() => step(s)),
+  };
 }
+
+const explanation = { nl: "Dit adres hoort bij een intern netwerk.", en: "This address belongs to an internal network." };
 
 function health(response: Promise<Response> | "down") {
   vi.stubGlobal(
@@ -61,10 +69,10 @@ describe("the start page", () => {
     expect(await screen.findByText(/De server is niet bereikbaar/)).toBeInTheDocument();
   });
 
-  it("says it is a preview: nothing is really scanned (D-11)", () => {
+  it("scans for real: the preview notice of D-11 is gone", () => {
     health(ok());
     renderApp();
-    expect(screen.getByText(/Proefversie: er wordt nog niet echt gescand/)).toBeInTheDocument();
+    expect(screen.queryByText(/Proefversie/)).toBeNull();
   });
 });
 
@@ -111,14 +119,17 @@ describe("the URL form", () => {
     expect(status()).toHaveTextContent("Scan gestart voor https://www.voorbeeld.nl/.");
     expect(screen.getByRole("button", { name: "Scan starten" })).toHaveAttribute("aria-disabled", "true");
 
-    await scan.step("fetching");
-    expect(status()).toHaveTextContent("De pagina wordt opgehaald…");
-    await scan.step("checking");
-    expect(status()).toHaveTextContent("De pagina wordt getoetst aan WCAG 2.2…");
+    await scan.step("queued");
+    expect(status()).toHaveTextContent("De scan staat in de wachtrij…");
+    await scan.step("running");
+    expect(status()).toHaveTextContent("De pagina wordt opgehaald en getoetst aan WCAG 2.2…");
 
     await scan.finish();
-    expect(status()).toHaveTextContent("Proefscan klaar voor https://www.voorbeeld.nl/.");
-    expect(screen.getByRole("heading", { name: "Proefscan klaar" })).toHaveFocus();
+    expect(status()).toHaveTextContent("Scan klaar voor https://www.voorbeeld.nl/. Problemen gevonden: 3.");
+    expect(screen.getByRole("heading", { name: "Scan klaar" })).toHaveFocus();
+    expect(screen.getByText("Problemen gevonden: 3")).toBeInTheDocument();
+    expect(screen.getByText("Succescriteria met een probleem: 1.1.1, 1.4.3")).toBeInTheDocument();
+    expect(screen.getByText("Nog door een persoon te checken: 2")).toBeInTheDocument();
 
     await user.keyboard("{Tab}{Enter}");
     expect(screen.getByRole("textbox")).toHaveValue("");
@@ -127,8 +138,8 @@ describe("the URL form", () => {
 
   it("does not start a second scan while one runs", async () => {
     const user = userEvent.setup();
-    const spy = vi.fn(() => new Promise<void>(() => {}));
-    renderApp({ simulated: true, scan: spy });
+    const spy = vi.fn(() => new Promise<ScanSummary>(() => {}));
+    renderApp({ scan: spy });
     await user.type(screen.getByRole("textbox"), "https://voorbeeld.nl{Enter}");
     await user.click(screen.getByRole("button", { name: "Scan starten" }));
     expect(spy).toHaveBeenCalledTimes(1);
@@ -144,13 +155,48 @@ describe("the URL form", () => {
     expect(screen.getByRole("textbox")).toHaveFocus();
   });
 
+  it("puts a refused address by the field, in the server's words, in the chosen language", async () => {
+    const user = userEvent.setup();
+    const scan = manualClient();
+    renderApp(scan.client);
+    await user.type(screen.getByRole("textbox"), "http://intern.voorbeeld.nl{Enter}");
+    await scan.fail(new ScanFailed("not_public", explanation, true));
+    const field = screen.getByRole("textbox");
+    expect(screen.getByRole("alert")).toHaveTextContent(explanation.nl);
+    expect(field).toHaveAttribute("aria-invalid", "true");
+    expect(field).toHaveAccessibleDescription(new RegExp(explanation.nl));
+    expect(field).toHaveFocus();
+    await user.click(screen.getByRole("button", { name: "English" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(explanation.en);
+  });
+
+  it("explains a scan that failed or was too many, without blaming the field", async () => {
+    const user = userEvent.setup();
+    const scan = manualClient();
+    renderApp(scan.client);
+    await user.type(screen.getByRole("textbox"), "https://voorbeeld.nl{Enter}");
+    await scan.fail(new ScanFailed("too_many", { nl: "Wacht even.", en: "Wait a moment." }, false));
+    expect(screen.getByRole("alert")).toHaveTextContent("Wacht even.");
+    expect(screen.getByRole("textbox")).not.toHaveAttribute("aria-invalid");
+  });
+
+  it("does not call a page without automatic findings accessible", async () => {
+    const user = userEvent.setup();
+    const scan = manualClient();
+    renderApp(scan.client);
+    await user.type(screen.getByRole("textbox"), "https://voorbeeld.nl{Enter}");
+    await scan.finish({ issues: 0, criteria: [], needsReview: 4 });
+    expect(screen.getByText(/De automatische scan vond geen problemen\. Dat zegt niet dat de pagina toegankelijk is/)).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/voldoet|compliant|100%/i);
+  });
+
   it("shows the URL as text, never as HTML", async () => {
     const user = userEvent.setup();
     const scan = manualClient();
     const { container } = renderApp(scan.client);
     await user.type(screen.getByRole("textbox"), "https://voorbeeld.nl/<b>vet</b>{Enter}");
     await scan.finish();
-    expect(screen.getByRole("heading", { name: "Proefscan klaar" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Scan klaar" })).toBeInTheDocument();
     expect(container.querySelector("b")).toBeNull();
   });
 });
@@ -171,9 +217,13 @@ describe("the page checks itself against WCAG 2.2 A and AA (axe)", () => {
       expect(await axeViolations(container), "error").toEqual([]);
 
       await user.type(screen.getByRole("textbox"), "https://voorbeeld.nl{Enter}");
-      await scan.step("checking");
+      await scan.step("running");
       expect(await axeViolations(container), "busy").toEqual([]);
 
+      await scan.fail(new ScanFailed("not_public", explanation, true));
+      expect(await axeViolations(container), "refused").toEqual([]);
+
+      await user.type(screen.getByRole("textbox"), "{Enter}");
       await scan.finish();
       expect(await axeViolations(container), "done").toEqual([]);
     });

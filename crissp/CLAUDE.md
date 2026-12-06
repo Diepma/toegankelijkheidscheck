@@ -58,8 +58,9 @@ under the European Accessibility Act) and their content editors first; developer
   the end), so **Docker Desktop must be running**; `TEST_DATABASE_ADMIN_URL` points them at another throwaway server. Node 24 comes from nvm (`~/.nvm`); the
   frontend's tests include an axe check of every screen state in both languages; colour contrast is checked on the colour
   tokens of both themes (light and dark), because jsdom does not paint.
-- **The URL screen is a preview** (D-11): it uses a simulated scan client and says so on screen, until E2-F1 and E2-F2
-  deliver the real scan; then the API client replaces it and the notice goes.
+- **The URL screen scans for real** (E2-F3-01): the API client (`src/scan/client.ts`) replaced the simulated client
+  of D-11 and the preview notice is gone. The screen's tests drive it with a hand-held client; the client's own tests
+  answer it with a scripted `fetch`.
 - **The scan engine's tests** need Chromium (`python -m playwright install chromium-headless-shell` in the backend
   venv) and its system libraries (once, with sudo: `apt-get install libatomic1 libnss3 libnspr4 libasound2t64`, then
   `python -m playwright install-deps chromium`); every scan in the tests may reach only the local test server.

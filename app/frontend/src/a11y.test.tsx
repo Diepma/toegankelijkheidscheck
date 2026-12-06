@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { App } from "./App";
 import { I18nProvider } from "./i18n";
 import css from "./styles.css?raw";
-import { simulatedScanClient } from "./scan/client";
+import type { ScanClient } from "./scan/client";
 import { axeViolations } from "./test/axe";
 
 /** WCAG relative luminance and contrast ratio of two #rrggbb colours. */
@@ -59,6 +59,8 @@ describe("the colour tokens reach WCAG AA contrast", () => {
   });
 });
 
+const idle: ScanClient = { scan: () => new Promise(() => {}) };
+
 describe("the page structure", () => {
   beforeEach(() => vi.stubGlobal("fetch", vi.fn(() => Promise.reject(new TypeError("offline")))));
   afterEach(() => vi.unstubAllGlobals());
@@ -68,7 +70,7 @@ describe("the page structure", () => {
       localStorage.setItem("lang", lang);
       const { container } = render(
         <I18nProvider>
-          <App scanClient={simulatedScanClient()} />
+          <App scanClient={idle} />
         </I18nProvider>,
       );
       const first = container.querySelector("a, button, input, [tabindex]");

@@ -6,6 +6,14 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Het URL-scherm scant nu echt: de proefmelding is weg. Tijdens de scan hoor en zie je of hij wacht of loopt;
+  daarna lees je hoeveel problemen er zijn, bij welke succescriteria en hoeveel onderdelen een persoon nog moet
+  checken. Een geweigerd adres staat bij het veld, met de reden, in de gekozen taal. Vindt de scan niets, dan zegt
+  het scherm erbij dat de pagina daarmee niet toegankelijk verklaard is.
+  EN: The URL screen now scans for real: the preview notice is gone. During the scan you hear and see whether it is
+  waiting or running; afterwards you read how many issues there are, for which success criteria and how many items a
+  person still has to check. A refused address is shown by the field, with the reason, in the chosen language. If the
+  scan finds nothing, the screen adds that this does not make the page accessible.
 - NL: Een scan kan via de API gestart en gevolgd worden: hij loopt op de achtergrond (één tegelijk), wacht, loopt, is
   klaar met de bevindingen of is mislukt met een uitleg in het Nederlands en het Engels. Een geweigerd adres wordt
   meteen geweigerd met de reden; wie in één minuut te veel scans start, moet even wachten. Een scan die werd

@@ -1,14 +1,15 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
 import type { MessageKey } from "../i18n/nl";
-import type { ScanClient, ScanStep } from "../scan/client";
+import { ScanFailed, type Localized, type ScanClient, type ScanStep, type ScanSummary } from "../scan/client";
 import { checkUrl, type UrlProblem } from "../scan/url";
 
 type State =
   | { kind: "idle" }
   | { kind: "error"; problem: UrlProblem | "failed" }
+  | { kind: "refused"; explanation: Localized; field: boolean }
   | { kind: "busy"; url: string; step: ScanStep | null }
-  | { kind: "done"; url: string };
+  | { kind: "done"; url: string; summary: ScanSummary };
 
 const problemKey: Record<UrlProblem | "failed", MessageKey> = {
   empty: "scan.error.empty",
@@ -19,7 +20,7 @@ const problemKey: Record<UrlProblem | "failed", MessageKey> = {
 
 /** One field, one button. Start, progress, end and errors are announced in one live region that is always there. */
 export function ScanForm({ client }: { client: ScanClient }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [input, setInput] = useState("");
   const [state, setState] = useState<State>({ kind: "idle" });
   const fieldRef = useRef<HTMLInputElement>(null);
@@ -43,10 +44,14 @@ export function ScanForm({ client }: { client: ScanClient }) {
     const url = checked.url;
     setState({ kind: "busy", url, step: null });
     try {
-      await client.scan(url, (step) => setState({ kind: "busy", url, step }));
-      setState({ kind: "done", url });
-    } catch {
-      setState({ kind: "error", problem: "failed" });
+      const summary = await client.scan(url, (step) => setState({ kind: "busy", url, step }));
+      setState({ kind: "done", url, summary });
+    } catch (error) {
+      setState(
+        error instanceof ScanFailed
+          ? { kind: "refused", explanation: error.explanation, field: error.refused }
+          : { kind: "error", problem: "failed" },
+      );
       fieldRef.current?.focus();
     }
   }
@@ -57,20 +62,21 @@ export function ScanForm({ client }: { client: ScanClient }) {
     setTimeout(() => fieldRef.current?.focus(), 0);
   }
 
-  const fieldError = state.kind === "error" && state.problem !== "failed";
+  const fieldError = (state.kind === "error" && state.problem !== "failed") || (state.kind === "refused" && state.field);
+  const errorText =
+    state.kind === "error" ? t(problemKey[state.problem]) : state.kind === "refused" ? state.explanation[lang] : null;
   const announcement =
     state.kind === "busy"
       ? state.step
         ? t(`scan.progress.${state.step}`)
         : t("scan.progress.started", { url: state.url })
       : state.kind === "done"
-        ? t("scan.done.announce", { url: state.url })
+        ? t("scan.done.announce", { url: state.url, issues: String(state.summary.issues) })
         : "";
 
   return (
     <section aria-labelledby="scan-heading" className="scan">
       <h2 id="scan-heading">{t("scan.heading")}</h2>
-      {client.simulated && <p className="pilot">{t("scan.pilot")}</p>}
 
       {state.kind === "done" ? (
         <div className="done">
@@ -78,6 +84,16 @@ export function ScanForm({ client }: { client: ScanClient }) {
             {t("scan.done.heading")}
           </h3>
           <p>{t("scan.done.body", { url: state.url })}</p>
+          {state.summary.issues === 0 ? (
+            <p>{t("scan.done.none")}</p>
+          ) : (
+            <ul>
+              <li>{t("scan.done.issues", { issues: String(state.summary.issues) })}</li>
+              <li>{t("scan.done.criteria", { criteria: state.summary.criteria.join(", ") })}</li>
+            </ul>
+          )}
+          <p>{t("scan.done.review", { review: String(state.summary.needsReview) })}</p>
+          <p>{t("scan.done.report")}</p>
           <button type="button" onClick={again}>
             {t("scan.done.again")}
           </button>
@@ -99,16 +115,16 @@ export function ScanForm({ client }: { client: ScanClient }) {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               aria-invalid={fieldError || undefined}
-              aria-describedby={state.kind === "error" ? `${errorId} ${hintId}` : hintId}
+              aria-describedby={errorText ? `${errorId} ${hintId}` : hintId}
               readOnly={state.kind === "busy"}
             />
             <button type="submit" aria-disabled={state.kind === "busy" || undefined}>
               {t("scan.submit")}
             </button>
           </div>
-          {state.kind === "error" && (
+          {errorText && (
             <p id={errorId} className="error" role="alert">
-              {t(problemKey[state.problem])}
+              {errorText}
             </p>
           )}
         </form>
