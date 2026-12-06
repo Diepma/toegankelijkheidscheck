@@ -55,7 +55,8 @@ under the European Accessibility Act) and their content editors first; developer
 - **Today**: `backend`, `backend-lint`, the coverage gate and `frontend` run. The backend tests start their own
   PostgreSQL server as a Docker container (`postgres:18-alpine`, random port and password on 127.0.0.1, removed at
   the end), so **Docker Desktop must be running**; `TEST_DATABASE_ADMIN_URL` points them at another throwaway server. Node 24 comes from nvm (`~/.nvm`); the
-  frontend's tests include an axe check of every screen state in both languages (colour contrast needs a real browser).
+  frontend's tests include an axe check of every screen state in both languages; colour contrast is checked on the colour
+  tokens of both themes (light and dark), because jsdom does not paint.
 - **The URL screen is a preview** (D-11): it uses a simulated scan client and says so on screen, until E2-F1 and E2-F2
   deliver the real scan; then the API client replaces it and the notice goes.
 - **Stand-ins**: the scan engine is tested only against the product's own fixed test pages (good and deliberately

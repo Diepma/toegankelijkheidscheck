@@ -6,6 +6,10 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: De app toetst zichzelf strenger: alle kleuren halen het AA-contrast in het lichte én het donkere thema, en
+  elke pagina heeft een skiplink, één hoofdkop en de vaste herkenningspunten (kop, inhoud, voet).
+  EN: The app checks itself more strictly: every colour reaches AA contrast in the light and the dark theme, and every
+  page has a skip link, one main heading and the fixed landmarks (header, main, footer).
 - NL: Er is een README in het Nederlands en het Engels: wat Toegankelijkheidscheck is, wat een automatische scan niet
   kan bewijzen, en hoe je het start.
   EN: There is a README in Dutch and English: what Toegankelijkheidscheck is, what an automatic scan cannot prove, and

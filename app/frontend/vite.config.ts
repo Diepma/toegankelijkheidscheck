@@ -10,5 +10,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./src/test/setup.ts"],
+    // The real stylesheet in tests, so the colour tokens can be checked for contrast (a11y.test.tsx).
+    css: { include: [/styles\.css/] },
   },
 });

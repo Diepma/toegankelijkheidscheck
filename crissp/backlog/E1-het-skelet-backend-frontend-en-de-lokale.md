@@ -65,7 +65,7 @@ Done when  Elke sleutel bestaat in beide talen (een test faalt anders); wisselen
 Tests      unit: volledigheid van de berichtbestanden, taalwissel, lang-attribuut
 Depends    E1-F2-01
 
-### E1-F2-03 · De frontend toetst zichzelf op toegankelijkheid                           [todo] [S]
+### E1-F2-03 · De frontend toetst zichzelf op toegankelijkheid                           [doing] [S]
 Why        Een toegankelijkheidscheck die zelf ontoegankelijk is, verliest zijn gebruikers meteen (principe 3, F-06).
 What       Een axe-test op elke gerenderde component in Vitest (jest-axe of vitest-axe) in licht en donker thema;
            landmarks (header, main), één h1, een skiplink, zichtbare focus, contrast-tokens die AA halen.
@@ -89,7 +89,7 @@ Tests      smoke: health via de stack (/ en /api/health uit deploy.json); struct
            geen geheimen in docker-compose.yml
 Depends    E1-F1-02, E1-F2-01
 
-### E1-F3-02 · README: wat het is en hoe je het start                                    [doing] [S]
+### E1-F3-02 · README: wat het is en hoe je het start                                    [review] [S]
 Why        Er is geen README.md in de root (F-05); een nieuwe ontwikkelaar of redacteur weet niet wat het product is.
 What       README.md in het Nederlands en Engels: wat Toegankelijkheidscheck is en niet is (een automatische scan
            bewijst geen naleving), hoe je het start, de commando's van de checks.
