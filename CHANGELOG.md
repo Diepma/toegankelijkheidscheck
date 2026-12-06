@@ -6,6 +6,12 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Een scan haalt alleen openbare websites op. Adressen van deze computer, van een intern of privé-netwerk, andere
+  soorten adressen dan http(s) en adressen met een wachtwoord erin worden geweigerd, met een uitleg in het Nederlands
+  of het Engels.
+  EN: A scan fetches only public websites. Addresses of this computer or of an internal or private network, other
+  kinds of address than http(s), and addresses with a password in them are refused, with an explanation in Dutch or
+  English.
 - NL: De scanmotor werkt (nog zonder scherm): hij opent een pagina in een echte browser, toetst haar met axe-core aan
   WCAG 2.2 A en AA en noemt per probleem het succescriterium; wat de machine niet kan beslissen, gaat naar 'nog door
   een persoon te checken'. Getest op eigen testpagina's, nooit op een echte website.

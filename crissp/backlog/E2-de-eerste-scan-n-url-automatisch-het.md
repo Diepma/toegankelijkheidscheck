@@ -8,7 +8,7 @@ scan niet ziet (D-02, D-04, D-05, D-06).
 Why        Een getypte URL kan nooit iets op deze machine of in een intern netwerk bereiken (F-03), zodat de scan veilig
            is, ook later online.
 
-### E2-F1-01 · URL-controle vóór het ophalen                                             [todo] [M]
+### E2-F1-01 · URL-controle vóór het ophalen                                             [doing] [M]
 Why        Zonder controle kan een scan 127.0.0.1, 169.254.169.254, privénetwerken of file:// bereiken (F-03).
 What       Een validator die alleen http en https toelaat, de hostnaam zelf opzoekt en elk adres weigert dat loopback,
            privé, link-local, multicast, gereserveerd of IPv6-equivalent is (ook IPv4-in-IPv6 en decimale/octale
