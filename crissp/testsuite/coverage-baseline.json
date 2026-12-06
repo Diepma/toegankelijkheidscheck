@@ -1,6 +1,6 @@
 {
  "accepted": [],
- "commit": "5bbdd8c7cf73b5788030a7f40238ccb3f02cfa25",
+ "commit": "2662098e7d5e64b6baccfa64217de557e04e2604",
  "suites": {
   "backend": {
    "branch": 100.0,
@@ -26,6 +26,14 @@
      "line": 100.0
     },
     "app/backend/app/scan/engine.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/scan/proxy.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/scan/urlguard.py": {
      "branch": 100.0,
      "line": 100.0
     },
