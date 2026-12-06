@@ -49,7 +49,7 @@ Tests      integratie: volledige scan via de API op de testpagina's; unit: statu
            worker
 Depends    E1-F1-02, E1-F1-03, E2-F1-01
 
-### E2-F2-02 · Van axe-regel naar succescriterium en EN 301 549-artikel                  [todo] [M]
+### E2-F2-02 · Van axe-regel naar succescriterium en EN 301 549-artikel                  [review] [M]
 Why        Een bevinding moet herleidbaar zijn naar de norm, en voor de latere verklaring moet zichtbaar zijn of een
            criterium al in WCAG 2.1 stond of nieuw is in 2.2 (F-04, F-08).
 What       Een tabel met alle 55 succescriteria van WCAG 2.2 A en AA: nummer, niveau, naam in NL en EN, het EN 301
