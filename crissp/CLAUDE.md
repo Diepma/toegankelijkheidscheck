@@ -59,6 +59,8 @@ under the European Accessibility Act) and their content editors first; developer
   tokens of both themes (light and dark), because jsdom does not paint.
 - **The URL screen is a preview** (D-11): it uses a simulated scan client and says so on screen, until E2-F1 and E2-F2
   deliver the real scan; then the API client replaces it and the notice goes.
+- **The scan engine's tests** need Chromium (`python -m playwright install chromium-headless-shell` in the backend
+  venv) and its system libraries (F-16); every scan in the tests may reach only the local test server.
 - **Stand-ins**: the scan engine is tested only against the product's own fixed test pages (good and deliberately
   broken HTML), served by a local server inside the test run; never a real website. No real database: the tests'
   own PostgreSQL server, a database per worker.

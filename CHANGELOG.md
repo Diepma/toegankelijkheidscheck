@@ -6,6 +6,12 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: De scanmotor werkt (nog zonder scherm): hij opent een pagina in een echte browser, toetst haar met axe-core aan
+  WCAG 2.2 A en AA en noemt per probleem het succescriterium; wat de machine niet kan beslissen, gaat naar 'nog door
+  een persoon te checken'. Getest op eigen testpagina's, nooit op een echte website.
+  EN: The scan engine works (no screen yet): it opens a page in a real browser, checks it with axe-core against WCAG
+  2.2 A and AA and names the success criterion of every problem; what the machine cannot decide goes to 'still to be
+  checked by a person'. Tested on the product's own test pages, never on a real website.
 - NL: De app toetst zichzelf strenger: alle kleuren halen het AA-contrast in het lichte én het donkere thema, en
   elke pagina heeft een skiplink, één hoofdkop en de vaste herkenningspunten (kop, inhoud, voet).
   EN: The app checks itself more strictly: every colour reaches AA contrast in the light and the dark theme, and every

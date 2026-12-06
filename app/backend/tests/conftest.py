@@ -5,7 +5,10 @@ pytest_unconfigure; each xdist worker gets its admin URL through workerinput. Th
 worker's own database (test_gw0, test_gw1, …, test_main), migrates it, points the app at it and drops it at the end.
 """
 
+import http.server
 import os
+import threading
+from pathlib import Path
 
 import pytest
 from sqlalchemy import create_engine
@@ -69,3 +72,47 @@ def db_session(database_url):
         transaction.rollback()
         connection.close()
         engine.dispose()
+
+
+# --- The scan engine: the product's own test pages on a local server, never a real website -----------------------
+
+PAGES = Path(__file__).resolve().parent / "pages"
+# Chromium's system libraries (libnss3, libasound2, …) unpacked without root, when the machine lacks them (F-16).
+SYSTEM_LIBS = Path(os.environ.get("PLAYWRIGHT_SYSTEM_LIBS", "~/.cache/ms-playwright/system-libs/root")).expanduser()
+
+
+def _use_unpacked_system_libs() -> None:
+    lib = SYSTEM_LIBS / "usr/lib/x86_64-linux-gnu"
+    if lib.is_dir():
+        current = os.environ.get("LD_LIBRARY_PATH", "")
+        if str(lib) not in current.split(":"):
+            os.environ["LD_LIBRARY_PATH"] = f"{lib}:{current}" if current else str(lib)
+
+
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, directory=str(PAGES), **kwargs)
+
+    def log_message(self, format, *args):  # noqa: A002
+        pass
+
+
+@pytest.fixture(scope="session")
+def test_pages():
+    """The test pages on http://127.0.0.1:<port>/, for this worker only."""
+    _use_unpacked_system_libs()
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _QuietHandler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    try:
+        yield f"http://127.0.0.1:{server.server_address[1]}"
+    finally:
+        server.shutdown()
+        server.server_close()
+
+
+@pytest.fixture
+def only_test_pages(test_pages):
+    """The allow rule of every scan in the tests: the local test server, nothing else."""
+    prefix = test_pages + "/"
+    return lambda url: url.startswith(prefix) or url.startswith("data:")

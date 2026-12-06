@@ -5,8 +5,13 @@ ARG APP_VERSION=unknown
 ENV APP_VERSION=${APP_VERSION}
 
 WORKDIR /srv
+# Chromium for the scan engine (headless shell only), readable by the app user.
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+ && pip install --no-cache-dir -r requirements.txt \
+ && python -m playwright install --with-deps --only-shell chromium \
+ && rm -rf /var/lib/apt/lists/*
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY app ./app

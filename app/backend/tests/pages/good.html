@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Goede testpagina</title>
+  <style>
+    body { color: #1a1a1a; background: #ffffff; font-family: sans-serif; }
+    a { color: #0b5cad; display: inline-block; min-height: 44px; padding: .5rem; }
+    nav li { margin: .25rem 0; }
+    button { color: #ffffff; background: #0b5cad; border: 0; padding: .5rem 1rem; }
+  </style>
+</head>
+<body>
+  <header><p>Gemeente Voorbeeld</p></header>
+  <nav aria-label="Hoofdmenu"><ul><li><a href="/good.html">Home</a></li><li><a href="/good.html#contact">Contact</a></li></ul></nav>
+  <main>
+    <h1>Een toegankelijke testpagina</h1>
+    <p>Deze pagina hoort geen overtredingen te geven.</p>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="Logo van de gemeente" width="40" height="40">
+    <h2 id="contact">Contact</h2>
+    <form action="/good.html" method="get">
+      <label for="email">E-mailadres</label>
+      <input id="email" name="email" type="email" autocomplete="email">
+      <button type="submit">Versturen</button>
+    </form>
+  </main>
+  <footer><p>Testpagina van Toegankelijkheidscheck</p></footer>
+</body>
+</html>

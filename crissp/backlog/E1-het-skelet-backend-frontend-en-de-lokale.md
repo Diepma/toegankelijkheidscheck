@@ -28,7 +28,7 @@ Tests      unit: isolatie tussen workers (een rij in gw0 is niet zichtbaar in gw
            met en zonder database
 Depends    E1-F1-01
 
-### E1-F1-03 · Scanmotor-proef: axe-core in Chromium op eigen testpagina's               [todo] [M]
+### E1-F1-03 · Scanmotor-proef: axe-core in Chromium op eigen testpagina's               [doing] [M]
 Why        Voordat er een scherm is, moet bewezen zijn dat de motor WCAG-problemen vindt en geen valse meldingen geeft
            op een goede pagina (F-04).
 What       Een module die met Playwright (Chromium, headless, gesandboxed) een pagina opent, axe-core met de tags
@@ -65,7 +65,7 @@ Done when  Elke sleutel bestaat in beide talen (een test faalt anders); wisselen
 Tests      unit: volledigheid van de berichtbestanden, taalwissel, lang-attribuut
 Depends    E1-F2-01
 
-### E1-F2-03 · De frontend toetst zichzelf op toegankelijkheid                           [doing] [S]
+### E1-F2-03 · De frontend toetst zichzelf op toegankelijkheid                           [review] [S]
 Why        Een toegankelijkheidscheck die zelf ontoegankelijk is, verliest zijn gebruikers meteen (principe 3, F-06).
 What       Een axe-test op elke gerenderde component in Vitest (jest-axe of vitest-axe) in licht en donker thema;
            landmarks (header, main), één h1, een skiplink, zichtbare focus, contrast-tokens die AA halen.

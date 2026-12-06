@@ -1,0 +1,25 @@
+<!doctype html>
+<html><!-- 3.1.1: no language -->
+<head>
+  <meta charset="utf-8">
+  <title>Kapotte testpagina</title>
+  <style>
+    .faint { color: #bbbbbb; background: #ffffff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Een testpagina met bekende fouten</h1>
+    <!-- 1.1.1: an image without a text alternative -->
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="40" height="40">
+    <!-- 1.4.3: text with too little contrast -->
+    <p class="faint">Deze tekst is bijna onleesbaar.</p>
+    <!-- 2.4.4 and 4.1.2: a link without a name -->
+    <a href="/good.html"></a>
+    <!-- 4.1.2: a button without a name -->
+    <button type="button"></button>
+    <!-- 4.1.2: a field without a label -->
+    <input type="text" name="naam">
+  </main>
+</body>
+</html>
