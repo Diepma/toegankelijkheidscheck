@@ -28,8 +28,9 @@ under the European Accessibility Act) and their content editors first; developer
   status A–E) only once the manual checks exist.
 - **The parts** (D-09, D-10): `app/backend/` — Python 3.15, FastAPI, SQLAlchemy + Alembic on PostgreSQL, Playwright +
   axe-core as the scan engine; `app/frontend/` — Vite, React, TypeScript, served by nginx that proxies `/api`;
-  `docker-compose.yml` — backend, frontend and PostgreSQL. The backend exists (E1-F1-01: `/api/health`); epic E1 builds
-  the rest of the skeleton.
+  `docker-compose.yml` — backend, frontend and PostgreSQL. The backend exists (E1-F1-01: `/api/health`, which also
+  reports the database) with its database layer (E1-F1-02: SQLAlchemy, Alembic, table `scans`); epic E1 builds the
+  rest of the skeleton.
 - **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8080`. There is no production and no
   cluster yet; going online is its own decision, after the SSRF guard (F-03) is in place.
 - **Languages** (D-07): every text a person reads exists in Dutch (the default) and English. Release notes in both.
@@ -49,7 +50,9 @@ under the European Accessibility Act) and their content editors first; developer
   under coverage, spread over the workers) and `backend-lint` (ruff); under `app/frontend/` → `frontend` (`npm test`,
   Vitest). Notes and the backlog (`*.md`, `crissp/backlog/`) → nothing. Shared ground → the full run:
   `docker-compose.yml`, any `Dockerfile`, `requirements.txt`, `package-lock.json`.
-- **Today**: `backend`, `backend-lint`, the coverage gate and `frontend` run. Node 24 comes from nvm (`~/.nvm`); the
+- **Today**: `backend`, `backend-lint`, the coverage gate and `frontend` run. The backend tests start their own
+  PostgreSQL server as a Docker container (`postgres:18-alpine`, random port and password on 127.0.0.1, removed at
+  the end), so **Docker Desktop must be running**; `TEST_DATABASE_ADMIN_URL` points them at another throwaway server. Node 24 comes from nvm (`~/.nvm`); the
   frontend's tests include an axe check of every screen state in both languages (colour contrast needs a real browser).
 - **The URL screen is a preview** (D-11): it uses a simulated scan client and says so on screen, until E2-F1 and E2-F2
   deliver the real scan; then the API client replaces it and the notice goes.

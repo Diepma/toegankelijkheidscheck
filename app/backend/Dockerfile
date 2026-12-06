@@ -7,6 +7,8 @@ ENV APP_VERSION=${APP_VERSION}
 WORKDIR /srv
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
+COPY alembic.ini ./
+COPY migrations ./migrations
 COPY app ./app
 
 RUN useradd --system --no-create-home app

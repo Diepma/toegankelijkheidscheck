@@ -18,6 +18,10 @@ English. One entry per version (the version is in `VERSION`).
   users.
 - NL: De backend bestaat: `GET /api/health` meldt dat hij draait en welke versie het is.
   EN: The backend exists: `GET /api/health` says it is running and which version it is.
+- NL: De backend heeft een database (PostgreSQL) om scans in te bewaren; `GET /api/health` meldt nu ook of die
+  bereikbaar is, en antwoordt met 503 als dat niet zo is.
+  EN: The backend has a database (PostgreSQL) to keep scans in; `GET /api/health` now also says whether it is
+  reachable, and answers 503 when it is not.
 - NL: Toegankelijkheidscheck werkt volgens C.R.I.S.S.P.: een werkafspraak (CLAUDE.md), een backlog met bevindingen,
   besluiten en epics, en controles vóór elke release.
   EN: Toegankelijkheidscheck works the C.R.I.S.S.P. way: an agreement (CLAUDE.md), a backlog of findings, decisions and

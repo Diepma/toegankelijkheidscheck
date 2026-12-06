@@ -17,7 +17,7 @@ Done when  De stappen backend en backend-lint verschijnen in crissp/check.sh --p
 Tests      unit: health-endpoint (status, versie); lint: ruff
 Depends    D-09
 
-### E1-F1-02 · PostgreSQL met een database per testworker                                [todo] [M]
+### E1-F1-02 · PostgreSQL met een database per testworker                                [doing] [M]
 Why        De afspraak eist één PostgreSQL-server met een database per worker; die fixture bestaat nog niet (F-02).
 What       SQLAlchemy + Alembic, een eerste migratie (tabel scans: id, url, status, aangemaakt); conftest.py die per
            PYTEST_XDIST_WORKER een database test_gw0… (test_main zonder xdist) maakt op één server, migreert en na
