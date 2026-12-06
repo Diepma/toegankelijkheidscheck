@@ -90,3 +90,11 @@ def _columns(url: str, table: str) -> set[str]:
         return {column["name"] for column in inspect(engine).get_columns(table)}
     finally:
         engine.dispose()
+
+
+def test_the_app_keeps_one_engine_per_database_and_closes_them_on_dispose():
+    first = db.engine()
+    assert first is not None
+    assert db.engine() is first
+    db.dispose()
+    assert db.engine() is not first
