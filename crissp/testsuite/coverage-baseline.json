@@ -1,6 +1,6 @@
 {
  "accepted": [],
- "commit": "02b5d7268238d68e50c9b59396af40ac8388547e",
+ "commit": "2cc453be03f62939508e2b8769931d3ff2b2263e",
  "suites": {
   "backend": {
    "branch": 100.0,
@@ -30,6 +30,10 @@
      "line": 100.0
     },
     "app/backend/app/scan/engine.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/scan/helptext.py": {
      "branch": 100.0,
      "line": 100.0
     },

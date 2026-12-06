@@ -63,7 +63,7 @@ Tests      unit: volledigheid van de tabel, koppeling van alle regels, steekproe
            nieuw in 2.2)
 Depends    E1-F1-03, D-04
 
-### E2-F2-03 · Helpteksten per succescriterium en 'nog door een persoon te checken'      [todo] [L]
+### E2-F2-03 · Helpteksten per succescriterium en 'nog door een persoon te checken'      [review] [L]
 Why        De redacteur moet begrijpen wat er mis is, wie erdoor gehinderd wordt en hoe het op te lossen; en wat de
            machine niet kan beoordelen mag niet als 'goed' lijken (D-03, D-05, F-09).
 What       Per criterium in NL en EN, in de toon van docs/research/references.md (Atabix): wat het betekent, wie erdoor
