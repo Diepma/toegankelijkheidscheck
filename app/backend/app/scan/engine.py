@@ -10,7 +10,6 @@ own server on 127.0.0.1.
 
 import hashlib
 import importlib.resources
-import re
 from dataclasses import dataclass, field
 from functools import cache
 
@@ -18,6 +17,7 @@ from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
+from app.scan import criteria as norm
 from app.scan.proxy import BLOCKED_HEADER, FilteringProxy, Policy, Traffic
 
 # axe-core 4.14.1, as shipped in axe-playwright-python 0.1.10; byte for byte the axe.min.js of the npm package
@@ -25,8 +25,6 @@ from app.scan.proxy import BLOCKED_HEADER, FilteringProxy, Policy, Traffic
 AXE_SHA256 = "29348999450cdf2849a8e70b7912fc2da85a849da39c0d0d5394f51d4a9ed95c"
 AXE_VERSION = "4.14.1"
 WCAG_TAGS = ("wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa")
-
-_CRITERION_TAG = re.compile(r"^wcag(\d)(\d)(\d{1,2})$")
 
 
 @dataclass(frozen=True)
@@ -69,20 +67,15 @@ def axe_source() -> str:
 
 
 def criteria(tags: list[str]) -> tuple[str, ...]:
-    """The success criteria in axe's tags: wcag111 → 1.1.1, wcag1410 → 1.4.10."""
-    found = []
-    for tag in tags:
-        match = _CRITERION_TAG.match(tag)
-        if match:
-            found.append(".".join(match.groups()))
-    return tuple(found)
+    """The success criteria in axe's tags: wcag111 → 1.1.1, wcag1410 → 1.4.10 (any level)."""
+    return norm.from_tags(tags)
 
 
 def _findings(results: list[dict]) -> tuple[Finding, ...]:
     return tuple(
         Finding(
             rule=result["id"],
-            criteria=criteria(result.get("tags", [])),
+            criteria=norm.for_rule(result["id"], result.get("tags", [])),
             impact=result.get("impact"),
             help=result.get("help", ""),
             elements=tuple(

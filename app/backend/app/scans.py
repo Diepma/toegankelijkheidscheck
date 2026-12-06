@@ -20,7 +20,7 @@ from sqlalchemy import update
 
 from app import db
 from app.models import Scan
-from app.scan import engine, urlguard
+from app.scan import criteria, engine, urlguard
 from app.scan.engine import ScanAborted, ScanResult
 from app.scan.proxy import Policy
 
@@ -58,6 +58,9 @@ def result_json(result: ScanResult) -> dict[str, Any]:
         "violations": [dataclasses.asdict(finding) for finding in result.violations],
         "needs_review": [dataclasses.asdict(finding) for finding in result.needs_review],
         "blocked": list(result.blocked),
+        "criteria": criteria.views(
+            number for finding in result.violations + result.needs_review for number in finding.criteria
+        ),
     }
 
 

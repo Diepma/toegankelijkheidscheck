@@ -300,3 +300,27 @@ def test_the_limit_forgets_clients_that_were_quiet_for_a_minute():
     now[0] += 61
     limit.allow("b")
     assert limit.tracked() == {"b"}
+
+
+def test_the_result_names_each_criterion_with_its_names_level_and_en_301_549_clause(test_pages, test_policy):
+    def fake_scan(url, policy):
+        return engine.ScanResult(
+            url=url,
+            violations=(engine.Finding("target-size", ("2.5.8",), "serious", "Targets", ()),
+                        engine.Finding("image-alt", ("1.1.1",), "critical", "Images", ())),
+            needs_review=(engine.Finding("color-contrast", ("1.4.3",), None, "Contrast", ()),),
+        )
+
+    runner = scans.Runner(policy=test_policy, scan=fake_scan)
+    client = _client(runner)
+    scan_id = client.post("/api/scans", json={"url": f"{test_pages}/good.html"}).json()["id"]
+    runner.run_one(scan_id)
+    assert client.get(f"/api/scans/{scan_id}").json()["result"]["criteria"] == [
+        {"number": "1.1.1", "level": "A", "name": {"nl": "Niet-tekstuele content", "en": "Non-text Content"},
+         "en301549": "9.1.1.1", "wcag": "2.1"},
+        {"number": "1.4.3", "level": "AA", "name": {"nl": "Contrast (minimum)", "en": "Contrast (Minimum)"},
+         "en301549": "9.1.4.3", "wcag": "2.1"},
+        {"number": "2.5.8", "level": "AA",
+         "name": {"nl": "Grootte van het aanwijsgebied (minimum)", "en": "Target Size (Minimum)"},
+         "en301549": None, "wcag": "2.2"},
+    ]

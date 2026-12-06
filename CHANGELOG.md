@@ -6,6 +6,12 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Elke bevinding is herleidbaar naar de norm: de scan kent alle 55 succescriteria van WCAG 2.2 A en AA, met hun
+  naam in het Nederlands (de geautoriseerde vertaling) en het Engels, het artikel in EN 301 549 en of het criterium al
+  in WCAG 2.1 stond of nieuw is in 2.2. Voor de zes nieuwe criteria staat erbij dat EN 301 549 ze nog niet kent.
+  EN: Every issue can be traced to the standard: the scan knows all 55 success criteria of WCAG 2.2 A and AA, with
+  their name in Dutch (the authorized translation) and English, the clause in EN 301 549 and whether the criterion was
+  already in WCAG 2.1 or is new in 2.2. For the six new criteria it says that EN 301 549 does not know them yet.
 - NL: Het URL-scherm scant nu echt: de proefmelding is weg. Tijdens de scan hoor en zie je of hij wacht of loopt;
   daarna lees je hoeveel problemen er zijn, bij welke succescriteria en hoeveel onderdelen een persoon nog moet
   checken. Een geweigerd adres staat bij het veld, met de reden, in de gekozen taal. Vindt de scan niets, dan zegt
