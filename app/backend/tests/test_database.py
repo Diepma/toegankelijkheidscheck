@@ -60,7 +60,9 @@ def test_the_migration_goes_up_and_down(pg_admin_url):
     try:
         pg.migrate(url)
         assert _tables(url) >= {"scans", "alembic_version"}
-        assert _columns(url, "scans") == {"id", "url", "status", "created_at"}
+        assert _columns(url, "scans") == {
+            "id", "url", "status", "created_at", "reason", "result", "started_at", "finished_at",
+        }
         pg.downgrade(url)
         assert "scans" not in _tables(url)
         pg.migrate(url)

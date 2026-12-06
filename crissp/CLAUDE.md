@@ -29,8 +29,9 @@ under the European Accessibility Act) and their content editors first; developer
 - **The parts** (D-09, D-10): `app/backend/` — Python 3.15, FastAPI, SQLAlchemy + Alembic on PostgreSQL, Playwright +
   axe-core as the scan engine; `app/frontend/` — Vite, React, TypeScript, served by nginx that proxies `/api`;
   `docker-compose.yml` — backend, frontend and PostgreSQL. The backend exists (E1-F1-01: `/api/health`, which also
-  reports the database) with its database layer (E1-F1-02: SQLAlchemy, Alembic, table `scans`); epic E1 builds the
-  rest of the skeleton.
+  reports the database) with its database layer (E1-F1-02: SQLAlchemy, Alembic, table `scans`) and the scan API (E2-F2-01:
+  `POST /api/scans` → 202, `GET /api/scans/{id}`; one scan at a time on a thread in the backend, 10 starts a minute
+  per client).
 - **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8080`. `.env` (from `.env.example`, never
   committed) holds `DB_PASSWORD` and `APP_PORT`; only the frontend publishes a port, on 127.0.0.1; the backend runs
   `alembic upgrade head` on start. There is no production and no

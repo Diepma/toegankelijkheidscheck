@@ -6,6 +6,14 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Een scan kan via de API gestart en gevolgd worden: hij loopt op de achtergrond (één tegelijk), wacht, loopt, is
+  klaar met de bevindingen of is mislukt met een uitleg in het Nederlands en het Engels. Een geweigerd adres wordt
+  meteen geweigerd met de reden; wie in één minuut te veel scans start, moet even wachten. Een scan die werd
+  onderbroken doordat de app opnieuw startte, zegt dat ook.
+  EN: A scan can be started and followed through the API: it runs in the background (one at a time), waits, runs, is
+  done with its issues or has failed with an explanation in Dutch and English. A refused address is refused at once
+  with the reason; whoever starts too many scans in one minute has to wait a moment. A scan that was interrupted
+  because the app restarted says so too.
 - NL: Ook tijdens een scan blijft de browser binnen de grens: een doorverwijzing, afbeelding of script naar een intern
   adres wordt geblokkeerd, een adres dat na de controle ineens ergens anders heen wijst wordt opnieuw gecontroleerd,
   en een pagina die te lang laadt of te groot is, wordt netjes gestopt met een uitleg.
