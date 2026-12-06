@@ -78,7 +78,7 @@ Depends    E1-F2-01, E1-F2-02
 Why        Met één commando draait het geheel op http://127.0.0.1:8080, zodat de product owner en het UX-panel het
            kunnen gebruiken.
 
-### E1-F3-01 · docker-compose: backend, frontend en PostgreSQL op 127.0.0.1:8080         [doing] [S]
+### E1-F3-01 · docker-compose: backend, frontend en PostgreSQL op 127.0.0.1:8080         [review] [S]
 Why        Het geheel moet met één commando lokaal draaien (D-08), zodat de product owner en het UX-panel het kunnen
            gebruiken.
 What       docker-compose.yml met de services backend, frontend en db (PostgreSQL met een volume), poort via APP_PORT
@@ -89,7 +89,7 @@ Tests      smoke: health via de stack (/ en /api/health uit deploy.json); struct
            geen geheimen in docker-compose.yml
 Depends    E1-F1-02, E1-F2-01
 
-### E1-F3-02 · README: wat het is en hoe je het start                                    [todo] [S]
+### E1-F3-02 · README: wat het is en hoe je het start                                    [doing] [S]
 Why        Er is geen README.md in de root (F-05); een nieuwe ontwikkelaar of redacteur weet niet wat het product is.
 What       README.md in het Nederlands en Engels: wat Toegankelijkheidscheck is en niet is (een automatische scan
            bewijst geen naleving), hoe je het start, de commando's van de checks.

@@ -6,6 +6,10 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Er is een README in het Nederlands en het Engels: wat Toegankelijkheidscheck is, wat een automatische scan niet
+  kan bewijzen, en hoe je het start.
+  EN: There is a README in Dutch and English: what Toegankelijkheidscheck is, what an automatic scan cannot prove, and
+  how to start it.
 - NL: Toegankelijkheidscheck start met één commando: `docker compose up -d --build` zet de backend, de frontend en
   de database samen neer op http://127.0.0.1:8080 (alleen op deze machine bereikbaar); de database krijgt bij de
   start vanzelf de nieuwste indeling.
