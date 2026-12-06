@@ -6,6 +6,12 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Toegankelijkheidscheck start met één commando: `docker compose up -d --build` zet de backend, de frontend en
+  de database samen neer op http://127.0.0.1:8080 (alleen op deze machine bereikbaar); de database krijgt bij de
+  start vanzelf de nieuwste indeling.
+  EN: Toegankelijkheidscheck starts with one command: `docker compose up -d --build` brings up the backend, the frontend
+  and the database together on http://127.0.0.1:8080 (reachable only on this machine); the database gets the newest
+  layout on start by itself.
 - NL: Er is een scherm. De startpagina zegt wat Toegankelijkheidscheck doet, of de server draait, en is er in het
   Nederlands en het Engels; de taalkeuze zet de paginataal mee en wordt onthouden.
   EN: There is a screen. The start page says what Toegankelijkheidscheck does and whether the server is running, in

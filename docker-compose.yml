@@ -1,0 +1,58 @@
+# Toegankelijkheidscheck locally (D-08): backend, frontend and PostgreSQL, reachable only on this machine.
+#   cp .env.example .env    (and set DB_PASSWORD)
+#   docker compose up -d --build
+#   http://127.0.0.1:8080
+# Only the frontend publishes a port, and only on 127.0.0.1; the backend and the database stay on the inner network.
+name: toegankelijkheidscheck
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: toegankelijkheidscheck
+      POSTGRES_USER: toegankelijkheidscheck
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD in .env (see .env.example)}
+    volumes:
+      - db-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U toegankelijkheidscheck -d toegankelijkheidscheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: app/backend
+      args:
+        APP_VERSION: ${APP_VERSION:-dev}
+    environment:
+      DATABASE_URL: postgresql+psycopg://toegankelijkheidscheck:${DB_PASSWORD:?set DB_PASSWORD in .env (see .env.example)}@db:5432/toegankelijkheidscheck
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: app/frontend
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  db-data:

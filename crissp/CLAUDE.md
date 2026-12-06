@@ -31,7 +31,9 @@ under the European Accessibility Act) and their content editors first; developer
   `docker-compose.yml` — backend, frontend and PostgreSQL. The backend exists (E1-F1-01: `/api/health`, which also
   reports the database) with its database layer (E1-F1-02: SQLAlchemy, Alembic, table `scans`); epic E1 builds the
   rest of the skeleton.
-- **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8080`. There is no production and no
+- **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8080`. `.env` (from `.env.example`, never
+  committed) holds `DB_PASSWORD` and `APP_PORT`; only the frontend publishes a port, on 127.0.0.1; the backend runs
+  `alembic upgrade head` on start. There is no production and no
   cluster yet; going online is its own decision, after the SSRF guard (F-03) is in place.
 - **Languages** (D-07): every text a person reads exists in Dutch (the default) and English. Release notes in both.
 - **Words**: *succescriterium / success criterion*, *bevinding / issue*, *scan*, *handmatige check / manual check*.

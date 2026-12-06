@@ -78,7 +78,7 @@ Depends    E1-F2-01, E1-F2-02
 Why        Met één commando draait het geheel op http://127.0.0.1:8080, zodat de product owner en het UX-panel het
            kunnen gebruiken.
 
-### E1-F3-01 · docker-compose: backend, frontend en PostgreSQL op 127.0.0.1:8080         [todo] [S]
+### E1-F3-01 · docker-compose: backend, frontend en PostgreSQL op 127.0.0.1:8080         [doing] [S]
 Why        Het geheel moet met één commando lokaal draaien (D-08), zodat de product owner en het UX-panel het kunnen
            gebruiken.
 What       docker-compose.yml met de services backend, frontend en db (PostgreSQL met een volume), poort via APP_PORT
