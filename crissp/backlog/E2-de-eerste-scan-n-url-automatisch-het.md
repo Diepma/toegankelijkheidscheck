@@ -20,7 +20,7 @@ Tests      security: de lijst geweigerde adressen (geparametriseerd), geen netwe
            foutmelding in beide talen
 Depends    E1-F1-01
 
-### E2-F1-02 · De browser zelf binnen de grens houden: redirects, subresources, tijd en grootte [doing] [M]
+### E2-F1-02 · De browser zelf binnen de grens houden: redirects, subresources, tijd en grootte [review] [M]
 Why        Een toegelaten pagina kan doorsturen naar een intern adres, of afbeeldingen en scripts daarvandaan laden; een
            DNS-antwoord kan na de controle veranderen (DNS-rebinding).
 What       Playwright onderschept elk verzoek (hoofdpagina, redirects, subresources) en laat het door dezelfde validator
