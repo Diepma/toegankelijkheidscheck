@@ -78,7 +78,7 @@ Depends    E2-F2-02
 Why        De redacteur ziet in gewone taal wat er mis is en wat eerst moet; de ontwikkelaar vindt de details één
            uitklapper verder; niemand hoeft een e-mailadres achter te laten (F-09).
 
-### E2-F3-01 · URL invoeren en de voortgang volgen                                       [doing] [M]
+### E2-F3-01 · URL invoeren en de voortgang volgen                                       [review] [M]
 Why        Eén veld, één knop, en ook met een schermlezer weten dat de scan loopt en wanneer hij klaar is.
 What       Op de startpagina een URL-veld met label en voorbeeld, een knop 'Scan starten'; een foutmelding bij het veld
            (aria-describedby) bij een ongeldige of geweigerde URL; tijdens de scan een voortgangsmelding die wordt
