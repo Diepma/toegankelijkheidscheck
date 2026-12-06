@@ -8,7 +8,7 @@ scan niet ziet (D-02, D-04, D-05, D-06).
 Why        Een getypte URL kan nooit iets op deze machine of in een intern netwerk bereiken (F-03), zodat de scan veilig
            is, ook later online.
 
-### E2-F1-01 · URL-controle vóór het ophalen                                             [doing] [M]
+### E2-F1-01 · URL-controle vóór het ophalen                                             [review] [M]
 Why        Zonder controle kan een scan 127.0.0.1, 169.254.169.254, privénetwerken of file:// bereiken (F-03).
 What       Een validator die alleen http en https toelaat, de hostnaam zelf opzoekt en elk adres weigert dat loopback,
            privé, link-local, multicast, gereserveerd of IPv6-equivalent is (ook IPv4-in-IPv6 en decimale/octale
@@ -20,7 +20,7 @@ Tests      security: de lijst geweigerde adressen (geparametriseerd), geen netwe
            foutmelding in beide talen
 Depends    E1-F1-01
 
-### E2-F1-02 · De browser zelf binnen de grens houden: redirects, subresources, tijd en grootte [todo] [M]
+### E2-F1-02 · De browser zelf binnen de grens houden: redirects, subresources, tijd en grootte [doing] [M]
 Why        Een toegelaten pagina kan doorsturen naar een intern adres, of afbeeldingen en scripts daarvandaan laden; een
            DNS-antwoord kan na de controle veranderen (DNS-rebinding).
 What       Playwright onderschept elk verzoek (hoofdpagina, redirects, subresources) en laat het door dezelfde validator

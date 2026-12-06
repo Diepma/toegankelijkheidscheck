@@ -3,18 +3,22 @@
 It answers what axe found against WCAG 2.2 A and AA: the violations, each with the success criteria it breaks, and
 what axe could not decide ("incomplete"), which a person still has to check. It never says a page complies.
 
-Every request the page makes passes `allow(url)`; what it refuses is aborted and listed in `blocked`. The SSRF guard
-of E2-F1 plugs in there; the tests allow only 127.0.0.1.
+Every request the browser makes goes through a filtering proxy (app.scan.proxy) that checks it with urlguard and
+connects only to the address it checked; what it refuses is listed in `blocked`. The tests' policy allows only their
+own server on 127.0.0.1.
 """
 
 import hashlib
 import importlib.resources
 import re
-from collections.abc import Callable
 from dataclasses import dataclass, field
 from functools import cache
 
-from playwright.sync_api import Route, sync_playwright
+from playwright.sync_api import Error as PlaywrightError
+from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
+from playwright.sync_api import sync_playwright
+
+from app.scan.proxy import BLOCKED_HEADER, FilteringProxy, Policy, Traffic
 
 # axe-core 4.14.1, as shipped in axe-playwright-python 0.1.10; byte for byte the axe.min.js of the npm package
 # axe-core@4.14.1 (the frontend's copy). A different file is refused.
@@ -90,38 +94,89 @@ def _findings(results: list[dict]) -> tuple[Finding, ...]:
     )
 
 
+class ScanAborted(RuntimeError):
+    """The scan stopped before axe could run; `reason` is a key of ABORT_MESSAGES."""
+
+    def __init__(self, reason: str, detail: str = ""):
+        super().__init__(f"{reason}: {detail}" if detail else reason)
+        self.reason = reason
+
+    def message(self, lang: str = "nl") -> str:
+        return ABORT_MESSAGES[self.reason]["en" if lang == "en" else "nl"]
+
+
+ABORT_MESSAGES: dict[str, dict[str, str]] = {
+    "timeout": {
+        "nl": "De pagina laadde niet binnen de tijdslimiet. Probeer het later opnieuw.",
+        "en": "The page did not load within the time limit. Try again later.",
+    },
+    "too_large": {
+        "nl": "De pagina is te groot om te scannen.",
+        "en": "The page is too large to scan.",
+    },
+    "blocked": {
+        "nl": "De pagina stuurde door naar een adres dat niet gescand mag worden (een intern of privé-netwerk).",
+        "en": "The page redirected to an address that may not be scanned (an internal or private network).",
+    },
+    "unreachable": {
+        "nl": "De pagina kon niet geladen worden.",
+        "en": "The page could not be loaded.",
+    },
+}
+
+MAX_BYTES = 20 * 1024 * 1024
+
+
+def abort_reason(traffic: Traffic, otherwise: str, detail: str = "") -> ScanAborted:
+    """Why a page did not load: too large and blocked explain more than the browser's own error does."""
+    if traffic.too_large:
+        return ScanAborted("too_large")
+    if traffic.blocked:
+        return ScanAborted("blocked", traffic.blocked[0])
+    return ScanAborted(otherwise, detail)
+
+
 def scan(
     url: str,
-    allow: Callable[[str], bool],
+    policy: Policy | None = None,
     *,
     timeout_ms: int = 30_000,
+    max_bytes: int = MAX_BYTES,
     sandbox: bool = True,
 ) -> ScanResult:
-    """Open `url`, let it settle, run axe with the WCAG 2.2 A/AA tags and answer what it found."""
+    """Check `url` (urlguard.Refused), open it through the filtering proxy, run axe with the WCAG 2.2 A/AA tags.
+
+    Raises ScanAborted when the page cannot be scanned within the limits.
+    """
+    policy = policy or Policy()
+    policy.check(url)
     source = axe_source()
-    blocked: list[str] = []
-
-    def guard(route: Route) -> None:
-        if allow(route.request.url):
-            route.continue_()
-        else:
-            blocked.append(route.request.url)
-            route.abort("blockedbyclient")
-
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(headless=True, chromium_sandbox=sandbox)
+    with FilteringProxy(policy, max_bytes) as proxy, sync_playwright() as playwright:
+        browser = playwright.chromium.launch(
+            headless=True,
+            chromium_sandbox=sandbox,
+            # Loopback too goes through the proxy: Chromium would bypass it for 127.0.0.1 and localhost otherwise.
+            proxy={"server": proxy.url, "bypass": "<-loopback>"},
+        )
         try:
             context = browser.new_context(
                 bypass_csp=True, service_workers="block", accept_downloads=False,
-                viewport={"width": 1280, "height": 800},
+                viewport={"width": 1280, "height": 800}, permissions=[],
             )
             context.set_default_timeout(timeout_ms)
-            context.route("**/*", guard)
             page = context.new_page()
-            if not allow(url):
-                blocked.append(url)
-                raise PermissionError(f"not allowed: {url}")
-            page.goto(url, wait_until="load", timeout=timeout_ms)
+            # No pop-ups: a window the page opens is closed at once.
+            page.on("popup", lambda popup: popup.close())
+            try:
+                response = page.goto(url, wait_until="load", timeout=timeout_ms)
+            except PlaywrightTimeoutError:
+                raise abort_reason(proxy.traffic, "timeout") from None
+            except PlaywrightError as error:
+                raise abort_reason(proxy.traffic, "unreachable", str(error).splitlines()[0]) from None
+            if proxy.traffic.too_large:
+                raise ScanAborted("too_large")
+            if response is not None and response.headers.get(BLOCKED_HEADER.lower()):
+                raise ScanAborted("blocked", response.url)
             page.evaluate(source)
             raw = page.evaluate(
                 "async (tags) => await axe.run(document, {runOnly: {type: 'tag', values: tags},"
@@ -130,9 +185,10 @@ def scan(
             )
         finally:
             browser.close()
+        blocked = tuple(proxy.traffic.blocked)
     return ScanResult(
         url=url,
         violations=_findings(raw["violations"]),
         needs_review=_findings(raw["incomplete"]),
-        blocked=tuple(blocked),
+        blocked=blocked,
     )

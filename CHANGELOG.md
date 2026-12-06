@@ -6,6 +6,12 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Ook tijdens een scan blijft de browser binnen de grens: een doorverwijzing, afbeelding of script naar een intern
+  adres wordt geblokkeerd, een adres dat na de controle ineens ergens anders heen wijst wordt opnieuw gecontroleerd,
+  en een pagina die te lang laadt of te groot is, wordt netjes gestopt met een uitleg.
+  EN: During a scan, too, the browser stays inside the line: a redirect, image or script to an internal address is
+  blocked, an address that suddenly points elsewhere after the check is checked again, and a page that loads too long
+  or is too large is stopped cleanly with an explanation.
 - NL: Een scan haalt alleen openbare websites op. Adressen van deze computer, van een intern of privé-netwerk, andere
   soorten adressen dan http(s) en adressen met een wachtwoord erin worden geweigerd, met een uitleg in het Nederlands
   of het Engels.
