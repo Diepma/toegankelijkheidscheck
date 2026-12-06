@@ -38,7 +38,7 @@ Depends    E2-F1-01, E1-F1-03
 Why        Elke bevinding is herleidbaar naar haar succescriterium en EN 301 549-artikel, met uitleg in gewone taal, en
            wat de machine niet kan beoordelen staat er eerlijk bij (F-04, F-08).
 
-### E2-F2-01 · Scan-API: starten, volgen, resultaat opvragen                             [doing] [M]
+### E2-F2-01 · Scan-API: starten, volgen, resultaat opvragen                             [review] [M]
 Why        De frontend moet een scan kunnen starten en volgen zonder dat het verzoek blijft hangen.
 What       POST /api/scans (url) → 202 met een scan-id; GET /api/scans/{id} → status (wachtend, bezig, klaar, mislukt
            met reden) en het resultaat; de scan draait op de achtergrond (eerst in het proces, één tegelijk per

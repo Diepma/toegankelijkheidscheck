@@ -1,6 +1,6 @@
 {
  "accepted": [],
- "commit": "2662098e7d5e64b6baccfa64217de557e04e2604",
+ "commit": "67b667711bd43853b09e26d58e254b8ee98e5918",
  "suites": {
   "backend": {
    "branch": 100.0,
@@ -34,6 +34,10 @@
      "line": 100.0
     },
     "app/backend/app/scan/urlguard.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/scans.py": {
      "branch": 100.0,
      "line": 100.0
     },
