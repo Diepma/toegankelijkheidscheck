@@ -1,6 +1,6 @@
 {
  "accepted": [],
- "commit": "870a4cfc712d644e2de719e87e85d326b9b36938",
+ "commit": "ae139b3ec141929fdd529fda84840be5a8f3cf62",
  "suites": {
   "backend": {
    "branch": 100.0,
@@ -9,7 +9,15 @@
      "branch": 100.0,
      "line": 100.0
     },
+    "app/backend/app/db.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
     "app/backend/app/main.py": {
+     "branch": 100.0,
+     "line": 100.0
+    },
+    "app/backend/app/models.py": {
      "branch": 100.0,
      "line": 100.0
     },
