@@ -84,6 +84,10 @@ describe("the page structure", () => {
     });
   }
 
+  it("lets the long one-word title break, so a 320 px screen does not scroll sideways (1.4.10, F-19)", () => {
+    expect(css).toMatch(/h1\s*\{[^}]*overflow-wrap:\s*anywhere/);
+  });
+
   it("draws a visible focus ring on everything that takes focus", () => {
     expect(css).toMatch(/:focus-visible\s*\{\s*outline:\s*3px solid var\(--focus\)/);
   });

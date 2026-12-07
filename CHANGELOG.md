@@ -6,6 +6,10 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Op een smal scherm (320 pixels) of sterk ingezoomd past de pagina weer in de breedte: de lange titel breekt af
+  in plaats van de pagina zijwaarts te laten schuiven.
+  EN: On a narrow screen (320 pixels) or zoomed in far, the page fits its width again: the long title breaks instead
+  of making the page scroll sideways.
 - NL: Na de scan lees je het rapport. Bovenaan hoeveel problemen er zijn, bij hoeveel succescriteria, hoeveel criteria
   een persoon nog moet checken, en dat een automatische scan nooit bewijst dat een pagina toegankelijk is. Daaronder
   de problemen per succescriterium, het ernstigste eerst (ernst in een woord en met punten, niet alleen in kleur), met

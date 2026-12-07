@@ -43,7 +43,7 @@ main:focus { outline: none; }
 .lang-switch { display: flex; gap: .25rem; }
 .lang-switch button { background: transparent; color: var(--fg); border: 1px solid var(--border); padding: .35rem .7rem; }
 .lang-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-h1 { font-size: 2rem; line-height: 1.2; margin: 2rem 0 .5rem; }
+h1 { font-size: 2rem; line-height: 1.2; margin: 2rem 0 .5rem; overflow-wrap: anywhere; hyphens: auto; }
 .tagline { color: var(--muted); margin-top: 0; }
 .scan { background: var(--panel); padding: 1.25rem; border-radius: .5rem; margin: 2rem 0; }
 .scan h2 { margin-top: 0; font-size: 1.35rem; }
