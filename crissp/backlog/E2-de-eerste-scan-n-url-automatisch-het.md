@@ -89,7 +89,7 @@ Tests      unit: formulier, foutmelding, aankondigingen (Testing Library); axe o
            klaar)
 Depends    E2-F2-01, E1-F2-03
 
-### E2-F3-02 · Het rapport: eerst wat telt, details één uitklapper verder                [todo] [L]
+### E2-F3-02 · Het rapport: eerst wat telt, details één uitklapper verder                [review] [L]
 Why        De redacteur wil weten wat eerst moet en wat van haar is; de ontwikkelaar wil het precieze element (D-03,
            F-09).
 What       Bovenaan een samenvatting in gewone taal: hoeveel problemen bij hoeveel criteria, hoeveel criteria nog door
