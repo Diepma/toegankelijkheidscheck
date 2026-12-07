@@ -52,6 +52,7 @@ export const nl = {
   "report.help.fix": "Hoe je het oplost",
   "report.help.missing": "De uitleg bij dit succescriterium kon niet worden opgehaald.",
   "report.finding.count": "Gevonden: {count} keer",
+  "report.finding.once": "Gevonden: 1 keer",
   "report.details.show": "Technische details: {rule}",
   "report.details.rule": "Axe-regel",
   "report.details.axe": "Beschrijving van axe (Engels)",

@@ -35,12 +35,13 @@ function Disclosure({ label, children }: { label: string; children: ReactNode })
 }
 
 /** One problem axe found. Selector and HTML come from the scanned page: React prints them as text, never as HTML. */
-function FindingItem({ finding }: { finding: Finding }) {
+function FindingItem({ finding, withSeverity = true }: { finding: Finding; withSeverity?: boolean }) {
   const { t } = useI18n();
+  const count = finding.elements.length;
   return (
     <li className="finding">
-      <SeverityTag level={severity(finding.impact)} />
-      <p>{t("report.finding.count", { count: String(finding.elements.length) })}</p>
+      {withSeverity && <SeverityTag level={severity(finding.impact)} />}
+      <p>{count === 1 ? t("report.finding.once") : t("report.finding.count", { count: String(count) })}</p>
       <Disclosure label={t("report.details.show", { rule: finding.rule })}>
         <dl className="details">
           <dt>{t("report.details.rule")}</dt>
@@ -106,7 +107,8 @@ function CriterionGroup({ group }: { group: Group }) {
       )}
       <ul className="findings">
         {group.findings.map((finding) => (
-          <FindingItem key={finding.rule} finding={finding} />
+          // With one problem the criterion's severity is that problem's: said once.
+          <FindingItem key={finding.rule} finding={finding} withSeverity={group.findings.length > 1} />
         ))}
       </ul>
     </li>

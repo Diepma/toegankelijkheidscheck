@@ -80,6 +80,8 @@ button[aria-disabled="true"] { opacity: .7; cursor: progress; }
 button.disclosure { background: transparent; color: var(--fg); border: 2px solid var(--border); padding: .3rem .7rem; }
 button.disclosure::before { content: "▸ "; }
 button.disclosure[aria-expanded="true"]::before { content: "▾ "; }
+button.disclosure + div:not([hidden]) { margin-top: .75rem; }
+.report + button { margin-top: 1.5rem; }
 .elements > li { margin: .5rem 0; }
 code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
 pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); padding: .5rem; border-radius: .25rem; }

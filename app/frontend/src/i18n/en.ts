@@ -54,6 +54,7 @@ export const en: Record<MessageKey, string> = {
   "report.help.fix": "How to fix it",
   "report.help.missing": "The explanation of this success criterion could not be fetched.",
   "report.finding.count": "Found: {count} times",
+  "report.finding.once": "Found: once",
   "report.details.show": "Technical details: {rule}",
   "report.details.rule": "Axe rule",
   "report.details.axe": "Description by axe",

@@ -118,6 +118,21 @@ describe("the report (E2-F3-02)", () => {
     expect(screen.getByText("Gevonden: 2 keer")).toBeInTheDocument();
   });
 
+  it("says 'once' in English, never '1 times'", () => {
+    show(found, "en");
+    expect(screen.getAllByText("Found: once").length).toBeGreaterThan(0);
+    expect(screen.queryByText(/1 times/)).toBeNull();
+  });
+
+  it("names the severity once for a criterion with one problem, and per problem when there are more", () => {
+    show();
+    const item = (name: string) => screen.getByRole("heading", { name }).closest("li") as HTMLElement;
+    expect(within(item("1.1.1 Niet-tekstuele content")).getAllByText("Ernst: kritiek")).toHaveLength(1);
+    // 4.1.2: the criterion's own severity, then each of its three problems (button-name, label, link-name).
+    const severities = within(item("4.1.2 Naam, rol, waarde")).getAllByText(/Ernst: /).map((el) => el.textContent!.replace(/^[●○ ]+/, ""));
+    expect(severities).toEqual(["Ernst: kritiek", "Ernst: kritiek", "Ernst: kritiek", "Ernst: ernstig"]);
+  });
+
   it("always has the block 'still to be checked by a person', also when the scan found nothing", async () => {
     const user = userEvent.setup();
     show({ result: { ...found.result, violations: [], criteria: [] }, norm: [] });
