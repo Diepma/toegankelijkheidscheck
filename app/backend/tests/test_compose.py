@@ -1,5 +1,8 @@
 """docker-compose.yml: reachable only on this machine (D-08), and no secret written into the file."""
 
+import hashlib
+import inspect
+import json
 import re
 from pathlib import Path
 
@@ -53,3 +56,48 @@ def test_the_example_env_names_the_settings_without_values():
     settings = dict(line.split("=", 1) for line in lines)
     assert settings["DB_PASSWORD"] == ""
     assert set(settings) == {"DB_PASSWORD", "APP_PORT"}
+
+
+# F-18: Chromium keeps its own sandbox inside the container. Docker's default seccomp profile forbids the user
+# namespaces that sandbox needs, so the backend gets Docker's own default profile (moby/profiles seccomp/v0.3.0) with
+# exactly one rule added: clone, setns and unshare (Playwright's rule for Chromium). Nothing else is loosened.
+SECCOMP = ROOT / "app" / "backend" / "seccomp-chromium.json"
+UPSTREAM_SHA256 = "514c38e72edc5363e87287ea87212211172c6c3251a974ca21ebfd05a56c7f5d"
+USERNS_RULE = {
+    "comment": "Chromium's sandbox: user namespaces (F-18)",
+    "names": ["clone", "setns", "unshare"],
+    "action": "SCMP_ACT_ALLOW",
+}
+
+
+def _profile() -> dict:
+    return json.loads(SECCOMP.read_text())
+
+
+def test_the_backend_runs_with_the_chromium_seccomp_profile():
+    backend = _compose()["services"]["backend"]
+    assert backend.get("security_opt") == ["seccomp=./app/backend/seccomp-chromium.json"]
+
+
+def test_the_profile_is_docker_s_default_plus_only_the_user_namespace_rule():
+    profile = _profile()
+    assert profile["syscalls"][0] == USERNS_RULE
+    upstream = {**profile, "syscalls": profile["syscalls"][1:]}
+    canonical = json.dumps(upstream, indent="\t", ensure_ascii=False) + "\n"
+    assert hashlib.sha256(canonical.encode()).hexdigest() == UPSTREAM_SHA256
+
+
+def test_no_service_gets_around_seccomp_or_gains_privileges():
+    for name, service in _compose()["services"].items():
+        assert not service.get("privileged"), name
+        assert not service.get("cap_add"), name
+        for option in service.get("security_opt", []):
+            assert "unconfined" not in option, name
+
+
+def test_the_scan_engine_launches_chromium_with_its_sandbox():
+    from app.scan import engine
+
+    assert inspect.signature(engine.scan).parameters["sandbox"].default is True
+    source = (ROOT / "app" / "backend" / "app").rglob("*.py")
+    assert not [path for path in source if "sandbox=False" in path.read_text()]

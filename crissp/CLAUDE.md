@@ -99,6 +99,10 @@ under the European Accessibility Act) and their content editors first; developer
   others, it refuses private, loopback and link-local addresses, other schemes than `http(s)` and redirects that lead
   there, with a time and size limit — each proven by a security test (F-03).
 - Scanned pages are untrusted: their HTML is never rendered unescaped in the frontend or a report (a security test).
+- Chromium always keeps its sandbox (never `--no-sandbox`). In Docker the backend runs with
+  `app/backend/seccomp-chromium.json`: Docker's default profile (moby/profiles seccomp/v0.3.0) plus only `clone`,
+  `setns` and `unshare` for that sandbox (F-18); a test holds it to exactly that. A newer upstream profile is taken
+  over by hand, with the test's hash.
 - **A person's yes**: making the app reachable from outside this machine, any key, any public access.
 
 ## Fixing — every fix proves itself

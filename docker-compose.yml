@@ -28,6 +28,10 @@ services:
         APP_VERSION: ${APP_VERSION:-dev}
     environment:
       DATABASE_URL: postgresql+psycopg://toegankelijkheidscheck:${DB_PASSWORD:?set DB_PASSWORD in .env (see .env.example)}@db:5432/toegankelijkheidscheck
+    # Chromium keeps its own sandbox around the pages it scans (F-18): Docker's default seccomp profile plus only the
+    # user namespaces that sandbox needs (app/backend/seccomp-chromium.json).
+    security_opt:
+      - seccomp=./app/backend/seccomp-chromium.json
     depends_on:
       db:
         condition: service_healthy

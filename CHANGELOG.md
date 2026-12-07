@@ -6,6 +6,11 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Een scan werkt nu ook in de lokale Docker-stack. Chromium houdt daarbij zijn eigen sandbox rond de gescande
+  pagina: de backend krijgt het standaard beveiligingsprofiel van Docker met alleen de toestemming die die sandbox
+  nodig heeft, niet meer.
+  EN: A scan now works in the local Docker stack too. Chromium keeps its own sandbox around the scanned page: the
+  backend gets Docker's default security profile with only the permission that sandbox needs, nothing more.
 - NL: Op een smal scherm (320 pixels) of sterk ingezoomd past de pagina weer in de breedte: de lange titel breekt af
   in plaats van de pagina zijwaarts te laten schuiven.
   EN: On a narrow screen (320 pixels) or zoomed in far, the page fits its width again: the long title breaks instead
