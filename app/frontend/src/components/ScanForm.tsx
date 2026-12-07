@@ -1,7 +1,8 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
 import type { MessageKey } from "../i18n/nl";
-import { ScanFailed, type Localized, type ScanClient, type ScanStep, type ScanSummary } from "../scan/client";
+import { ScanFailed, type Localized, type ScanClient, type ScanReport, type ScanStep } from "../scan/client";
+import { Report } from "./Report";
 import { checkUrl, type UrlProblem } from "../scan/url";
 
 type State =
@@ -9,7 +10,7 @@ type State =
   | { kind: "error"; problem: UrlProblem | "failed" }
   | { kind: "refused"; explanation: Localized; field: boolean }
   | { kind: "busy"; url: string; step: ScanStep | null }
-  | { kind: "done"; url: string; summary: ScanSummary };
+  | { kind: "done"; url: string; report: ScanReport };
 
 const problemKey: Record<UrlProblem | "failed", MessageKey> = {
   empty: "scan.error.empty",
@@ -44,8 +45,8 @@ export function ScanForm({ client }: { client: ScanClient }) {
     const url = checked.url;
     setState({ kind: "busy", url, step: null });
     try {
-      const summary = await client.scan(url, (step) => setState({ kind: "busy", url, step }));
-      setState({ kind: "done", url, summary });
+      const report = await client.scan(url, (step) => setState({ kind: "busy", url, step }));
+      setState({ kind: "done", url, report });
     } catch (error) {
       setState(
         error instanceof ScanFailed
@@ -71,7 +72,7 @@ export function ScanForm({ client }: { client: ScanClient }) {
         ? t(`scan.progress.${state.step}`)
         : t("scan.progress.started", { url: state.url })
       : state.kind === "done"
-        ? t("scan.done.announce", { url: state.url, issues: String(state.summary.issues) })
+        ? t("scan.done.announce", { url: state.url, issues: String(state.report.result.violations.length) })
         : "";
 
   return (
@@ -84,16 +85,7 @@ export function ScanForm({ client }: { client: ScanClient }) {
             {t("scan.done.heading")}
           </h3>
           <p>{t("scan.done.body", { url: state.url })}</p>
-          {state.summary.issues === 0 ? (
-            <p>{t("scan.done.none")}</p>
-          ) : (
-            <ul>
-              <li>{t("scan.done.issues", { issues: String(state.summary.issues) })}</li>
-              <li>{t("scan.done.criteria", { criteria: state.summary.criteria.join(", ") })}</li>
-            </ul>
-          )}
-          <p>{t("scan.done.review", { review: String(state.summary.needsReview) })}</p>
-          <p>{t("scan.done.report")}</p>
+          <Report report={state.report} />
           <button type="button" onClick={again}>
             {t("scan.done.again")}
           </button>

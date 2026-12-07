@@ -20,8 +20,9 @@ persoon gecontroleerd moet worden, staat altijd in het rapport.
 ### Waar het nu staat (0.1.0)
 
 Het skelet staat: backend (FastAPI, PostgreSQL), frontend (React) en de lokale stack. Het URL-scherm scant echt
-(axe-core in Chromium, via de scan-API) en laat een samenvatting zien: hoeveel problemen, bij welke succescriteria en
-wat een persoon nog moet checken. Het volledige rapport volgt. Zie
+(axe-core in Chromium, via de scan-API) en toont daarna het rapport: de problemen per succescriterium, het
+ernstigste eerst, met uitleg en oplossing, de technische details één uitklapper verder, en wat een persoon nog moet
+checken. Een PDF-export volgt. Zie
 [CHANGELOG.md](CHANGELOG.md).
 
 ### Starten
@@ -73,8 +74,9 @@ has to check is always in the report.
 ### Where it stands (0.1.0)
 
 The skeleton is in place: backend (FastAPI, PostgreSQL), frontend (React) and the local stack. The URL screen scans
-for real (axe-core in Chromium, through the scan API) and shows a summary: how many issues, for which success criteria
-and what a person still has to check. The full report comes next. See
+for real (axe-core in Chromium, through the scan API) and then shows the report: the issues per success criterion,
+most severe first, with an explanation and a fix, the technical detail one fold away, and what a person still has to
+check. A PDF export comes next. See
 [CHANGELOG.md](CHANGELOG.md).
 
 ### Starting

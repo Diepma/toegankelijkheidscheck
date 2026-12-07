@@ -6,6 +6,20 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Na de scan lees je het rapport. Bovenaan hoeveel problemen er zijn, bij hoeveel succescriteria, hoeveel criteria
+  een persoon nog moet checken, en dat een automatische scan nooit bewijst dat een pagina toegankelijk is. Daaronder
+  de problemen per succescriterium, het ernstigste eerst (ernst in een woord en met punten, niet alleen in kleur), met
+  wat het betekent, voor wie het een probleem is, hoe je het oplost, of het werk is voor de redacteur of de
+  ontwikkelaar, het EN 301 549-artikel en of het criterium nieuw is in WCAG 2.2. De axe-regel, het aantal keer, de
+  selector en het HTML-fragment staan één uitklapper verder, altijd als tekst. Het blok 'nog door een persoon te
+  checken' staat er altijd, ook als de scan niets vond.
+  EN: After the scan you read the report. At the top: how many issues there are, for how many success criteria, how
+  many criteria a person still has to check, and that an automatic scan never proves a page is accessible. Below: the
+  issues per success criterion, most severe first (severity in a word and with dots, not in colour alone), with what
+  it means, who it is a problem for, how to fix it, whether it is work for the content editor or the developer, the
+  EN 301 549 clause and whether the criterion is new in WCAG 2.2. The axe rule, the number of times, the selector and
+  the HTML fragment are one fold away, always as text. The block 'still to be checked by a person' is always there,
+  even when the scan found nothing.
 - NL: Bij elk van de 55 succescriteria staat in gewone taal wat het betekent, wie erdoor gehinderd wordt, hoe je het
   oplost en of het meestal werk is voor de redacteur of de ontwikkelaar, in het Nederlands en het Engels. Elke scan
   noemt alle criteria waar de machine niets vond als 'nog door een persoon te checken', met de reden: de machine kan

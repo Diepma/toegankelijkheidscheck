@@ -2,19 +2,20 @@ import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { App } from "./App";
 import { I18nProvider } from "./i18n";
-import { ScanFailed, type ScanClient, type ScanStep, type ScanSummary } from "./scan/client";
+import { ScanFailed, type ScanClient, type ScanReport, type ScanStep } from "./scan/client";
+import broken from "./test/broken-report.json";
 import { axeViolations } from "./test/axe";
 
-/** A scan the test finishes by hand, so every state can be looked at. */
-const found: ScanSummary = { issues: 3, criteria: ["1.1.1", "1.4.3"], needsReview: 2 };
+/** A scan the test finishes by hand, so every state can be looked at. Its result is the real one of broken.html. */
+const found = broken as ScanReport;
 
 function manualClient() {
-  let finish!: (summary: ScanSummary) => void;
+  let finish!: (report: ScanReport) => void;
   let fail!: (error: Error) => void;
   let step!: (s: ScanStep) => void;
   const client: ScanClient = {
     scan: (_url, onStep) =>
-      new Promise<ScanSummary>((resolve, reject) => {
+      new Promise<ScanReport>((resolve, reject) => {
         step = onStep;
         finish = resolve;
         fail = reject;
@@ -22,7 +23,7 @@ function manualClient() {
   };
   return {
     client,
-    finish: (summary: ScanSummary = found) => act(() => finish(summary)),
+    finish: (report: ScanReport = found) => act(() => finish(report)),
     fail: (error: Error = new Error("boom")) => act(() => fail(error)),
     step: (s: ScanStep) => act(() => step(s)),
   };
@@ -125,20 +126,27 @@ describe("the URL form", () => {
     expect(status()).toHaveTextContent("De pagina wordt opgehaald en getoetst aan WCAG 2.2…");
 
     await scan.finish();
-    expect(status()).toHaveTextContent("Scan klaar voor https://www.voorbeeld.nl/. Problemen gevonden: 3.");
+    expect(status()).toHaveTextContent("Scan klaar voor https://www.voorbeeld.nl/. Problemen gevonden: 6.");
     expect(screen.getByRole("heading", { name: "Scan klaar" })).toHaveFocus();
-    expect(screen.getByText("Problemen gevonden: 3")).toBeInTheDocument();
-    expect(screen.getByText("Succescriteria met een probleem: 1.1.1, 1.4.3")).toBeInTheDocument();
-    expect(screen.getByText("Succescriteria die een persoon nog moet checken: 2")).toBeInTheDocument();
+    expect(screen.getByText("Problemen gevonden: 6")).toBeInTheDocument();
+    expect(screen.getByText("Succescriteria met een probleem: 5")).toBeInTheDocument();
+    expect(screen.getByText("Succescriteria die een persoon nog moet checken: 50")).toBeInTheDocument();
 
-    await user.keyboard("{Tab}{Enter}");
+    // The report is read with the keyboard: the first fold is the first thing after the heading.
+    await user.tab();
+    expect(screen.getByRole("button", { name: "Technische details: image-alt" })).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(screen.getByRole("button", { name: "Technische details: image-alt" })).toHaveAttribute("aria-expanded", "true");
+
+    screen.getByRole("button", { name: "Nog een pagina controleren" }).focus();
+    await user.keyboard("{Enter}");
     expect(screen.getByRole("textbox")).toHaveValue("");
     await vi.waitFor(() => expect(screen.getByRole("textbox")).toHaveFocus());
   });
 
   it("does not start a second scan while one runs", async () => {
     const user = userEvent.setup();
-    const spy = vi.fn(() => new Promise<ScanSummary>(() => {}));
+    const spy = vi.fn(() => new Promise<ScanReport>(() => {}));
     renderApp({ scan: spy });
     await user.type(screen.getByRole("textbox"), "https://voorbeeld.nl{Enter}");
     await user.click(screen.getByRole("button", { name: "Scan starten" }));
@@ -185,7 +193,7 @@ describe("the URL form", () => {
     const scan = manualClient();
     renderApp(scan.client);
     await user.type(screen.getByRole("textbox"), "https://voorbeeld.nl{Enter}");
-    await scan.finish({ issues: 0, criteria: [], needsReview: 4 });
+    await scan.finish({ result: { ...found.result, violations: [], criteria: [] }, norm: [] });
     expect(screen.getByText(/De automatische scan vond geen problemen\. Dat zegt niet dat de pagina toegankelijk is/)).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/voldoet|compliant|100%/i);
   });

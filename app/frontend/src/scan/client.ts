@@ -1,15 +1,31 @@
 /**
  * How the screen talks to the scan: the scan API (E2-F2-01). POST /api/scans starts a scan, GET /api/scans/{id}
- * follows it until it is done or has failed. The simulated client of D-11 is gone now the real scan exists.
+ * follows it until it is done or has failed; GET /api/criteria gives the help per success criterion (E2-F2-03), once.
  */
 export type ScanStep = "queued" | "running";
 
 /** A text from the server, in both languages (D-07). */
 export type Localized = { nl: string; en: string };
 
-/** What the screen shows when a scan is done, until the report screen (E2-F3-02) exists. needsReview counts the
- * success criteria a person still has to check (the result's to_check, E2-F2-03). */
-export type ScanSummary = { issues: number; criteria: string[]; needsReview: number };
+/** One element axe pointed at: its selector and its HTML, as the scanned page had it. Untrusted: shown as text only. */
+export type Element = { target: string; html: string };
+export type Finding = { rule: string; criteria: string[]; impact: string | null; help: string; elements: Element[] };
+export type CriterionView = { number: string; level: string; name: Localized; en301549: string | null; wcag: string };
+export type ToCheck = { number: string; level: string; name: Localized; why: "axe_unsure" | "partly_tested" | "not_tested" };
+export type ScanResult = {
+  violations: Finding[];
+  needs_review: Finding[];
+  criteria: CriterionView[];
+  to_check: ToCheck[];
+};
+
+/** What a criterion means, who is hindered and how to fix it, in both languages; whose work it usually is. */
+export type HelpText = { means: string; who: string; fix: string };
+export type Role = "editor" | "developer" | "both";
+export type NormCriterion = CriterionView & { role: Role; help: { nl: HelpText; en: HelpText } };
+
+/** A finished scan with the help to read it by. norm is empty when the help could not be fetched. */
+export type ScanReport = { result: ScanResult; norm: NormCriterion[] };
 
 /** A scan that did not go: refused (the address, shown by the field) or failed, with the server's explanation. */
 export class ScanFailed extends Error {
@@ -24,15 +40,14 @@ export class ScanFailed extends Error {
 }
 
 export type ScanClient = {
-  scan(url: string, onStep: (step: ScanStep) => void): Promise<ScanSummary>;
+  scan(url: string, onStep: (step: ScanStep) => void): Promise<ScanReport>;
 };
 
-type Finding = { criteria?: string[] };
 type ScanView = {
   status?: string;
   reason?: string;
   message?: Localized;
-  result?: { violations?: Finding[]; to_check?: { number: string }[] };
+  result?: Partial<ScanResult>;
 };
 
 function failure(body: ScanView, refused: boolean): Error {
@@ -42,12 +57,13 @@ function failure(body: ScanView, refused: boolean): Error {
   return new Error("unexpected answer from the scan API");
 }
 
-export function summarize(result: ScanView["result"]): ScanSummary {
-  const violations = result?.violations ?? [];
-  const criteria = [...new Set(violations.flatMap((finding) => finding.criteria ?? []))].sort((a, b) =>
-    a.localeCompare(b, "en", { numeric: true }),
-  );
-  return { issues: violations.length, criteria, needsReview: (result?.to_check ?? []).length };
+function complete(result: Partial<ScanResult> | undefined): ScanResult {
+  return {
+    violations: result?.violations ?? [],
+    needs_review: result?.needs_review ?? [],
+    criteria: result?.criteria ?? [],
+    to_check: result?.to_check ?? [],
+  };
 }
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -56,6 +72,22 @@ export function apiScanClient({
   fetch = (...args: Parameters<typeof globalThis.fetch>) => globalThis.fetch(...args),
   pollMs = 1000,
 }: { fetch?: typeof globalThis.fetch; pollMs?: number } = {}): ScanClient {
+  let norm: NormCriterion[] | undefined;
+
+  /** The help is the same for every scan: fetched once, and a report without it is still a report. */
+  async function help(): Promise<NormCriterion[]> {
+    if (norm) return norm;
+    try {
+      const answer = await fetch("/api/criteria");
+      const body = answer.ok ? await answer.json() : undefined;
+      if (!Array.isArray(body?.criteria)) return [];
+      norm = body.criteria as NormCriterion[];
+      return norm;
+    } catch {
+      return [];
+    }
+  }
+
   return {
     async scan(url, onStep) {
       const started = await fetch("/api/scans", {
@@ -73,7 +105,7 @@ export function apiScanClient({
         const answer = await fetch(`/api/scans/${start.id}`);
         if (!answer.ok) throw new Error(`scan not found: ${answer.status}`);
         const body: ScanView = await answer.json();
-        if (body.status === "done") return summarize(body.result);
+        if (body.status === "done") return { result: complete(body.result), norm: await help() };
         if (body.status === "failed") throw failure(body, false);
         if ((body.status === "queued" || body.status === "running") && body.status !== last) {
           last = body.status;

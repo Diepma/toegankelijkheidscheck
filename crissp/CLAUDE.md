@@ -32,7 +32,9 @@ under the European Accessibility Act) and their content editors first; developer
   reports the database) with its database layer (E1-F1-02: SQLAlchemy, Alembic, table `scans`) and the scan API (E2-F2-01:
   `POST /api/scans` → 202, `GET /api/scans/{id}`; one scan at a time on a thread in the backend, 10 starts a minute
   per client) with the norm table (E2-F2-02: `app/scan/criteria.py`, the 55 criteria and every axe rule linked) and their help (E2-F2-03: `app/scan/helptext.py`, served by
-  `GET /api/criteria`; every result lists `to_check`).
+  `GET /api/criteria`; every result lists `to_check`). The URL screen ends in the report (E2-F3-02:
+  `src/components/Report.tsx` on `src/report/build.ts`; problems per criterion, most severe first, details behind
+  buttons with `aria-expanded`, the scanned HTML only ever as text).
 - **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8080`. `.env` (from `.env.example`, never
   committed) holds `DB_PASSWORD` and `APP_PORT`; only the frontend publishes a port, on 127.0.0.1; the backend runs
   `alembic upgrade head` on start. There is no production and no

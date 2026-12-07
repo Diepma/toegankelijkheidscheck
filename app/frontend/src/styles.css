@@ -63,6 +63,26 @@ button[aria-disabled="true"] { opacity: .7; cursor: progress; }
 .error { color: var(--error); font-weight: 600; }
 .progress { font-weight: 600; }
 .done h3 { margin-top: 0; }
+.report section { margin-top: 1.75rem; }
+.report h3 { font-size: 1.2rem; margin: 0 0 .4rem; }
+.report h4 { font-size: 1.05rem; margin: 0 0 .35rem; }
+.proof { font-weight: 600; }
+.criteria, .findings, .to-check, .elements { padding-left: 0; list-style: none; }
+.criterion { background: var(--bg); border: 1px solid var(--border); border-radius: .4rem; padding: 1rem; margin: 0 0 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: .25rem 1rem; color: var(--muted); margin: 0 0 .5rem; }
+.meta .severity { color: var(--fg); }
+.severity { font-weight: 600; }
+.role { font-weight: 600; margin: 0 0 .5rem; }
+.help dt, .details dt { font-weight: 600; }
+.help dd, .details dd { margin: 0 0 .5rem; }
+.finding { border-top: 1px solid var(--border); padding-top: .6rem; margin-top: .6rem; }
+.finding p { margin: .2rem 0 .4rem; }
+button.disclosure { background: transparent; color: var(--fg); border: 2px solid var(--border); padding: .3rem .7rem; }
+button.disclosure::before { content: "▸ "; }
+button.disclosure[aria-expanded="true"]::before { content: "▾ "; }
+.elements > li { margin: .5rem 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; overflow-wrap: anywhere; }
+pre { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--panel); padding: .5rem; border-radius: .25rem; }
 .limit { color: var(--muted); font-size: .95rem; margin-bottom: 0; }
 footer { padding-bottom: 2rem; }
 .backend { color: var(--muted); font-size: .95rem; }
