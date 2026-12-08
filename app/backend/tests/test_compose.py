@@ -29,7 +29,7 @@ def test_only_the_frontend_publishes_a_port_and_only_on_loopback():
     assert [name for name, _ in ports] == ["frontend"]
     for _, port in ports:
         assert port.startswith("127.0.0.1:"), port
-        assert port == "127.0.0.1:${APP_PORT:-8080}:8080"
+        assert port == "127.0.0.1:${APP_PORT:-8081}:8080"
 
 
 def test_a_port_without_an_address_would_be_caught():
