@@ -34,13 +34,13 @@ cp .env.example .env
 ```
 
 Zet in `.env` een lang willekeurig wachtwoord bij `DB_PASSWORD`, bijvoorbeeld de uitkomst van `openssl rand -hex 24`.
-Is poort 8080 al bezet, zet dan `APP_PORT` op een andere poort. Dan:
+Is poort 8081 al bezet, zet dan `APP_PORT` op een andere poort. Dan:
 
 ```bash
 docker compose up -d --build
 ```
 
-Open **http://127.0.0.1:8080** (of de poort uit `APP_PORT`). De app is alleen op deze computer bereikbaar.
+Open **http://127.0.0.1:8081** (of de poort uit `APP_PORT`). De app is alleen op deze computer bereikbaar.
 Stoppen met `docker compose down`; de database blijft bewaard in een Docker-volume.
 
 ### Ontwikkelen en testen
@@ -87,14 +87,14 @@ You need Docker (Docker Desktop, or Docker Engine with Compose).
 cp .env.example .env
 ```
 
-In `.env`, set `DB_PASSWORD` to a long random string, for example the output of `openssl rand -hex 24`. If port 8080
+In `.env`, set `DB_PASSWORD` to a long random string, for example the output of `openssl rand -hex 24`. If port 8081
 is taken, set `APP_PORT` to another port. Then:
 
 ```bash
 docker compose up -d --build
 ```
 
-Open **http://127.0.0.1:8080** (or the port in `APP_PORT`). The app is reachable only on this computer. Stop it with
+Open **http://127.0.0.1:8081** (or the port in `APP_PORT`). The app is reachable only on this computer. Stop it with
 `docker compose down`; the database is kept in a Docker volume.
 
 ### Developing and testing

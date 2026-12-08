@@ -35,7 +35,7 @@ under the European Accessibility Act) and their content editors first; developer
   `GET /api/criteria`; every result lists `to_check`). The URL screen ends in the report (E2-F3-02:
   `src/components/Report.tsx` on `src/report/build.ts`; problems per criterion, most severe first, details behind
   buttons with `aria-expanded`, the scanned HTML only ever as text).
-- **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8080`. `.env` (from `.env.example`, never
+- **Where it runs** (D-08): locally with Docker Compose on `http://127.0.0.1:8081` (F-15; inside the container nginx still listens on 8080). `.env` (from `.env.example`, never
   committed) holds `DB_PASSWORD` and `APP_PORT`; only the frontend publishes a port, on 127.0.0.1; the backend runs
   `alembic upgrade head` on start. There is no production and no
   cluster yet; going online is its own decision, after the SSRF guard (F-03) is in place.

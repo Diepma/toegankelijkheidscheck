@@ -4,7 +4,7 @@
  "audience": "Organisations that must comply (government bodies with an entry in the Digitoegankelijk register, companies under the European Accessibility Act) and their content editors first, developers second. It must itself be usable by everyone: with a screen reader, enlarged, by keyboard only, on a phone.",
  "ui_language": "Dutch (default) and English",
  "report_language": "Dutch",
- "url": "http://127.0.0.1:8080",
+ "url": "http://127.0.0.1:8081",
  "rounds": 2,
  "parallel": 3,
  "backlog": {
