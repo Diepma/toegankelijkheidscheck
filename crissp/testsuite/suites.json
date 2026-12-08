@@ -3,7 +3,7 @@
  "product": "Toegankelijkheidscheck",
  "steps": [
   {"key": "backend", "label": "Backend — API and scan engine (pytest under coverage)", "dir": "app/backend",
-   "run": "covered tests", "seconds": 20, "gate": true, "sources": ["app/backend/app"], "omit": ["*/tests/*", "*/.venv/*"],
+   "run": "covered tests", "seconds": 20, "gate": true, "parallel": true, "sources": ["app/backend/app"], "omit": ["*/tests/*", "*/.venv/*"],
    "when": "app/backend"},
   {"key": "backend-lint", "label": "Backend — lint (ruff)", "dir": "app/backend",
    "run": "py -m ruff check --no-cache .", "seconds": 3, "when": "app/backend"},
