@@ -1,0 +1,21 @@
+{
+ "title": "De eerste scan: van adres tot rapport (W3C-demopagina, D-12)",
+ "steps": [
+  {"do": "goto", "path": "/"},
+  {"do": "wait", "ms": 1500},
+  {"do": "shot", "title": "Het startscherm"},
+  {"do": "fill", "selector": "#scan-url", "value": "https://www.w3.org/WAI/demos/bad/before/home.html"},
+  {"do": "shot", "title": "Het adres ingevuld"},
+  {"do": "click", "text": "Scan starten"},
+  {"do": "wait", "ms": 800},
+  {"do": "shot", "title": "De scan loopt"},
+  {"do": "wait", "ms": 25000},
+  {"do": "shot", "title": "Scan klaar: de samenvatting"},
+  {"do": "click", "text": "Technische details"},
+  {"do": "wait", "ms": 500},
+  {"do": "shot", "title": "Technische details opengeklapt"},
+  {"do": "press", "key": "End"},
+  {"do": "wait", "ms": 500},
+  {"do": "shot", "title": "Onderaan: nog door een persoon te checken"}
+ ]
+}

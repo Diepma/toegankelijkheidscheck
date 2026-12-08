@@ -56,6 +56,10 @@ under the European Accessibility Act) and their content editors first; developer
   under coverage, spread over the workers) and `backend-lint` (ruff); under `app/frontend/` → `frontend` (`npm test`,
   Vitest). Notes and the backlog (`*.md`, `crissp/backlog/`) → nothing. Shared ground → the full run:
   `docker-compose.yml`, any `Dockerfile`, `requirements.txt`, `package-lock.json`.
+- **Journeys** (`journeys`, full run only): pytest + Playwright from the backend venv drive the running stack
+  (`JOURNEY_URL`, default `http://127.0.0.1:8081`) and need internet (D-12); the stack must be up and rebuilt
+  (`crissp deploy`) or the journey tests old code. Each journey writes its record and screenshots to
+  `crissp/testsuite/results/journeys/` and its page per language to `crissp/testsuite/journeys/pages/`.
 - **Today**: `backend`, `backend-lint`, the coverage gate and `frontend` run. The backend tests start their own
   PostgreSQL server as a Docker container (`postgres:18-alpine`, random port and password on 127.0.0.1, removed at
   the end), so **Docker Desktop must be running**; `TEST_DATABASE_ADMIN_URL` points them at another throwaway server. Node 24 comes from nvm (`~/.nvm`); the
@@ -119,8 +123,10 @@ under the European Accessibility Act) and their content editors first; developer
   the user documentation once the frontend has screens: every journey is a test and a page, in Dutch and English.
 - Help texts per success criterion (what it means, who is hindered, how to fix it) live in the product itself, in both
   languages, and are tested for completeness.
-- Never in docs or screenshots: scans of real third-party sites or customer names; journeys scan the product's own
-  test pages.
+- Never in docs or screenshots: scans of real third-party sites or customer names. The one exception (D-12): the
+  journey 'Een pagina scannen' (`crissp/testsuite/journeys/test_scan_a_page.py`) and the UX walk `first-scan` scan W3C's
+  deliberately inaccessible demo page, because the URL check rightly refuses the product's own test pages inside Docker.
+  Its screenshots stay in `results/` (not in git); the pages in `crissp/testsuite/journeys/pages/` hold only text.
 
 ## The backlog
 

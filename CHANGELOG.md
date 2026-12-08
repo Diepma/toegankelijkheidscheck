@@ -6,6 +6,11 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Er is een eerste handleiding, 'Een pagina scannen', in het Nederlands en het Engels, stap voor stap met
+  schermafbeeldingen in licht en donker. Ze is tegelijk een test die de echte app bedient, zodat de handleiding klopt
+  met wat je ziet.
+  EN: There is a first guide, 'Scan a page', in Dutch and English, step by step with screenshots in light and dark. It
+  is also a test that drives the real app, so the guide matches what you see.
 - NL: De app staat lokaal standaard op http://127.0.0.1:8081 (was 8080, die poort is vaak al bezet). Een andere
   poort kies je nog steeds met `APP_PORT` in `.env`.
   EN: Locally the app now answers on http://127.0.0.1:8081 by default (was 8080, a port that is often taken already).

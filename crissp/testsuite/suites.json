@@ -8,11 +8,15 @@
   {"key": "backend-lint", "label": "Backend — lint (ruff)", "dir": "app/backend",
    "run": "py -m ruff check --no-cache .", "seconds": 3, "when": "app/backend"},
   {"key": "frontend", "label": "Frontend — Vitest", "dir": "app/frontend", "run": "npm test",
-   "seconds": 20, "when": "app/frontend/package.json"}
+   "seconds": 20, "when": "app/frontend/package.json"},
+  {"key": "journeys", "label": "Journeys — the running stack in a browser (needs docker compose up and internet, D-12)",
+   "dir": ".", "run": "app/backend/.venv/bin/python -m pytest -p no:cacheprovider -q crissp/testsuite/journeys --junitxml=\"$JUNIT\"",
+   "seconds": 30, "full_only": true, "when": "crissp/testsuite/journeys"}
  ],
  "paths": [
   {"match": "app/backend/", "steps": ["backend", "backend-lint"]},
-  {"match": "app/frontend/", "steps": ["frontend"]}
+  {"match": "app/frontend/", "steps": ["frontend"]},
+  {"match": "crissp/testsuite/journeys/", "steps": ["journeys"]}
  ],
  "shared": [
   {"match": "docker-compose.yml", "why": "how the parts run together"},
