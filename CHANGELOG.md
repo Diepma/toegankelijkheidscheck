@@ -6,6 +6,10 @@ English. One entry per version (the version is in `VERSION`).
 
 ## 0.1.0 — unreleased
 
+- NL: Een lang gescand adres past op een smal scherm (320 pixels): in de voortgangsmelding, in 'Gescand: …' en in de
+  knoppen voor de details breekt het af in plaats van de pagina zijwaarts te laten schuiven.
+  EN: A long scanned address fits a narrow screen (320 pixels): in the progress message, in 'Scanned: …' and in the
+  buttons for the details it breaks instead of pushing the page sideways.
 - NL: Er is een eerste handleiding, 'Een pagina scannen', in het Nederlands en het Engels, stap voor stap met
   schermafbeeldingen in licht en donker. Ze is tegelijk een test die de echte app bedient, zodat de handleiding klopt
   met wat je ziet.

@@ -8,7 +8,7 @@ en mag niet meer beweren dan hij weet. De product owner koos eerst de 4 must-adv
 Why        Het scherm voldoet zelf aan 1.4.10 en 4.1.2, de getallen zeggen wat ze tellen, en de rol (redacteur of
            ontwikkelaar) wordt niet stelliger gebracht dan de scan kan weten.
 
-### E3-F1-01 · Het gescande adres breekt af op een smal scherm (1.4.10)                  [todo] [S]
+### E3-F1-01 · Het gescande adres breekt af op een smal scherm (1.4.10)                  [review] [S]
 Why        Op een telefoon loopt de lange URL in 'Gescand: …' en in de voortgangsmelding buiten het kader; de pagina
            schuift dan zijwaarts. Dat is een fout op 1.4.10 Reflow in onze eigen app (UX-ronde first-scan r1: lowvision,
            developer, a11y).

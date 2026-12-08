@@ -62,6 +62,8 @@ button {
 button[aria-disabled="true"] { opacity: .7; cursor: progress; }
 .error { color: var(--error); font-weight: 600; }
 .progress { font-weight: 600; }
+/* A scanned URL or rule id is one long word: let it break so 320 px does not scroll sideways (1.4.10, E3-F1-01). */
+.done p, .progress, button.disclosure { overflow-wrap: anywhere; }
 .done h3 { margin-top: 0; }
 .report section { margin-top: 1.75rem; }
 .report h3 { font-size: 1.2rem; margin: 0 0 .4rem; }

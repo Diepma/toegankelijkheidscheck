@@ -88,6 +88,16 @@ describe("the page structure", () => {
     expect(css).toMatch(/h1\s*\{[^}]*overflow-wrap:\s*anywhere/);
   });
 
+  // A scanned URL, a rule id or a selector is one long word: without this it pushes the page sideways (E3-F1-01).
+  for (const selector of [".done p", ".progress", "button.disclosure", "code", "pre"]) {
+    it(`lets a long URL, rule or selector break in ${selector} at 320 px (1.4.10, E3-F1-01)`, () => {
+      const rules = [...css.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]+)\{([^}]*)\}/g)].filter(([, sel]) =>
+        sel.split(",").some((s) => s.trim() === selector),
+      );
+      expect(rules.some(([, , body]) => /overflow-wrap:\s*anywhere/.test(body))).toBe(true);
+    });
+  }
+
   it("draws a visible focus ring on everything that takes focus", () => {
     expect(css).toMatch(/:focus-visible\s*\{\s*outline:\s*3px solid var\(--focus\)/);
   });
