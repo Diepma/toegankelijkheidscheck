@@ -105,11 +105,11 @@ Tests      unit: rapport op een vast resultaat; security: een HTML-fragment met 
            getoond; axe op het rapport in beide talen en thema's
 Depends    E2-F2-03, E2-F3-01
 
-## E2-F4 · Bewezen in de echte interface: journey en UX-ronde                            [todo]
+## E2-F4 · Bewezen in de echte interface: journey en UX-ronde                            [done]
 Why        De hele weg van URL naar rapport is als test én als handleiding bewezen, in beide talen, en het UX-panel
            heeft er zijn oordeel over gegeven voordat de product owner accepteert.
 
-### E2-F4-01 · Journey 'Een pagina scannen' en UX-walk                                   [review] [M]
+### E2-F4-01 · Journey 'Een pagina scannen' en UX-walk                                   [done]   [M]
 Why        De weg van URL naar rapport moet in de echte interface bewezen zijn, en tegelijk de handleiding zijn voor
            redacteuren.
 What       Een journey in crissp/testsuite/journeys/ die op de teststraat een eigen testpagina scant en het rapport
