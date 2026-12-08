@@ -4,11 +4,11 @@ Why: De eerste versie die de product owner kan gebruiken: een URL intypen, scann
 is, voor wie en hoe je het oplost — tegen WCAG 2.2 AA met het EN 301 549-artikel, en eerlijk over wat een automatische
 scan niet ziet (D-02, D-04, D-05, D-06).
 
-## E2-F1 · Veilig ophalen: alleen openbare http(s)-adressen                              [todo]
+## E2-F1 · Veilig ophalen: alleen openbare http(s)-adressen                              [done]
 Why        Een getypte URL kan nooit iets op deze machine of in een intern netwerk bereiken (F-03), zodat de scan veilig
            is, ook later online.
 
-### E2-F1-01 · URL-controle vóór het ophalen                                             [review] [M]
+### E2-F1-01 · URL-controle vóór het ophalen                                             [done]   [M]
 Why        Zonder controle kan een scan 127.0.0.1, 169.254.169.254, privénetwerken of file:// bereiken (F-03).
 What       Een validator die alleen http en https toelaat, de hostnaam zelf opzoekt en elk adres weigert dat loopback,
            privé, link-local, multicast, gereserveerd of IPv6-equivalent is (ook IPv4-in-IPv6 en decimale/octale
@@ -20,7 +20,7 @@ Tests      security: de lijst geweigerde adressen (geparametriseerd), geen netwe
            foutmelding in beide talen
 Depends    E1-F1-01
 
-### E2-F1-02 · De browser zelf binnen de grens houden: redirects, subresources, tijd en grootte [review] [M]
+### E2-F1-02 · De browser zelf binnen de grens houden: redirects, subresources, tijd en grootte [done]   [M]
 Why        Een toegelaten pagina kan doorsturen naar een intern adres, of afbeeldingen en scripts daarvandaan laden; een
            DNS-antwoord kan na de controle veranderen (DNS-rebinding).
 What       Playwright onderschept elk verzoek (hoofdpagina, redirects, subresources) en laat het door dezelfde validator
@@ -34,11 +34,11 @@ Tests      security: redirect naar intern, subresource van intern, DNS-rebinding
            pagina — met een lokale lokpost die faalt als hij geraakt wordt
 Depends    E2-F1-01, E1-F1-03
 
-## E2-F2 · De scan: uitvoeren, vertalen naar de norm, bewaren                            [todo]
+## E2-F2 · De scan: uitvoeren, vertalen naar de norm, bewaren                            [done]
 Why        Elke bevinding is herleidbaar naar haar succescriterium en EN 301 549-artikel, met uitleg in gewone taal, en
            wat de machine niet kan beoordelen staat er eerlijk bij (F-04, F-08).
 
-### E2-F2-01 · Scan-API: starten, volgen, resultaat opvragen                             [review] [M]
+### E2-F2-01 · Scan-API: starten, volgen, resultaat opvragen                             [done]   [M]
 Why        De frontend moet een scan kunnen starten en volgen zonder dat het verzoek blijft hangen.
 What       POST /api/scans (url) → 202 met een scan-id; GET /api/scans/{id} → status (wachtend, bezig, klaar, mislukt
            met reden) en het resultaat; de scan draait op de achtergrond (eerst in het proces, één tegelijk per
@@ -49,7 +49,7 @@ Tests      integratie: volledige scan via de API op de testpagina's; unit: statu
            worker
 Depends    E1-F1-02, E1-F1-03, E2-F1-01
 
-### E2-F2-02 · Van axe-regel naar succescriterium en EN 301 549-artikel                  [review] [M]
+### E2-F2-02 · Van axe-regel naar succescriterium en EN 301 549-artikel                  [done]   [M]
 Why        Een bevinding moet herleidbaar zijn naar de norm, en voor de latere verklaring moet zichtbaar zijn of een
            criterium al in WCAG 2.1 stond of nieuw is in 2.2 (F-04, F-08).
 What       Een tabel met alle 55 succescriteria van WCAG 2.2 A en AA: nummer, niveau, naam in NL en EN, het EN 301
@@ -63,7 +63,7 @@ Tests      unit: volledigheid van de tabel, koppeling van alle regels, steekproe
            nieuw in 2.2)
 Depends    E1-F1-03, D-04
 
-### E2-F2-03 · Helpteksten per succescriterium en 'nog door een persoon te checken'      [review] [L]
+### E2-F2-03 · Helpteksten per succescriterium en 'nog door een persoon te checken'      [done]   [L]
 Why        De redacteur moet begrijpen wat er mis is, wie erdoor gehinderd wordt en hoe het op te lossen; en wat de
            machine niet kan beoordelen mag niet als 'goed' lijken (D-03, D-05, F-09).
 What       Per criterium in NL en EN, in de toon van docs/research/references.md (Atabix): wat het betekent, wie erdoor
@@ -74,11 +74,11 @@ Done when  Alle 55 criteria hebben een helptekst in beide talen (een test faalt 
 Tests      unit: volledigheid in beide talen, verboden woorden, de lijst 'nog te checken' in elk resultaat
 Depends    E2-F2-02
 
-## E2-F3 · Het rapportscherm: URL in, rapport uit                                        [todo]
+## E2-F3 · Het rapportscherm: URL in, rapport uit                                        [done]
 Why        De redacteur ziet in gewone taal wat er mis is en wat eerst moet; de ontwikkelaar vindt de details één
            uitklapper verder; niemand hoeft een e-mailadres achter te laten (F-09).
 
-### E2-F3-01 · URL invoeren en de voortgang volgen                                       [review] [M]
+### E2-F3-01 · URL invoeren en de voortgang volgen                                       [done]   [M]
 Why        Eén veld, één knop, en ook met een schermlezer weten dat de scan loopt en wanneer hij klaar is.
 What       Op de startpagina een URL-veld met label en voorbeeld, een knop 'Scan starten'; een foutmelding bij het veld
            (aria-describedby) bij een ongeldige of geweigerde URL; tijdens de scan een voortgangsmelding die wordt
@@ -89,7 +89,7 @@ Tests      unit: formulier, foutmelding, aankondigingen (Testing Library); axe o
            klaar)
 Depends    E2-F2-01, E1-F2-03
 
-### E2-F3-02 · Het rapport: eerst wat telt, details één uitklapper verder                [review] [L]
+### E2-F3-02 · Het rapport: eerst wat telt, details één uitklapper verder                [done]   [L]
 Why        De redacteur wil weten wat eerst moet en wat van haar is; de ontwikkelaar wil het precieze element (D-03,
            F-09).
 What       Bovenaan een samenvatting in gewone taal: hoeveel problemen bij hoeveel criteria, hoeveel criteria nog door

@@ -4,7 +4,7 @@ Why: Voordat er één pagina gescand wordt, moeten de drie delen bestaan en bewe
 een frontend achter nginx, en docker-compose die ze samen met PostgreSQL draait — elk met tests, zodat crissp/check.sh
 echt iets toetst en het UX-panel iets kan bewandelen.
 
-## E1-F1 · Backend: API, database en scanmotor                                           [doing]
+## E1-F1 · Backend: API, database en scanmotor                                           [done]
 Why        Een backend die antwoordt, met een database per testworker en een scanmotor die bewezen werkt op eigen
            testpagina's — de basis voor de eerste scan.
 
@@ -28,7 +28,7 @@ Tests      unit: isolatie tussen workers (een rij in gw0 is niet zichtbaar in gw
            met en zonder database
 Depends    E1-F1-01
 
-### E1-F1-03 · Scanmotor-proef: axe-core in Chromium op eigen testpagina's               [review] [M]
+### E1-F1-03 · Scanmotor-proef: axe-core in Chromium op eigen testpagina's               [done]   [M]
 Why        Voordat er een scherm is, moet bewezen zijn dat de motor WCAG-problemen vindt en geen valse meldingen geeft
            op een goede pagina (F-04).
 What       Een module die met Playwright (Chromium, headless, gesandboxed) een pagina opent, axe-core met de tags
@@ -42,7 +42,7 @@ Tests      unit/integratie: verwachte bevindingen op de foute pagina, geen op de
            127.0.0.1 geblokkeerd in de tests
 Depends    E1-F1-01, D-04, D-05
 
-## E1-F2 · Frontend: de eerste pagina, tweetalig en zelf toegankelijk                    [todo]
+## E1-F2 · Frontend: de eerste pagina, tweetalig en zelf toegankelijk                    [done]
 Why        Een startpagina in het Nederlands en Engels die zelf aan WCAG 2.2 AA voldoet, zodat elk later scherm op een
            toegankelijke basis staat.
 
@@ -65,7 +65,7 @@ Done when  Elke sleutel bestaat in beide talen (een test faalt anders); wisselen
 Tests      unit: volledigheid van de berichtbestanden, taalwissel, lang-attribuut
 Depends    E1-F2-01
 
-### E1-F2-03 · De frontend toetst zichzelf op toegankelijkheid                           [review] [S]
+### E1-F2-03 · De frontend toetst zichzelf op toegankelijkheid                           [done]   [S]
 Why        Een toegankelijkheidscheck die zelf ontoegankelijk is, verliest zijn gebruikers meteen (principe 3, F-06).
 What       Een axe-test op elke gerenderde component in Vitest (jest-axe of vitest-axe) in licht en donker thema;
            landmarks (header, main), één h1, een skiplink, zichtbare focus, contrast-tokens die AA halen.
@@ -74,11 +74,11 @@ Done when  De axe-test faalt op een bewust ingebrachte fout (een knop zonder naa
 Tests      unit: axe op de startpagina (licht/donker × nl/en); regressie: knop zonder naam faalt
 Depends    E1-F2-01, E1-F2-02
 
-## E1-F3 · De lokale stack: docker-compose en README                                     [todo]
+## E1-F3 · De lokale stack: docker-compose en README                                     [done]
 Why        Met één commando draait het geheel op http://127.0.0.1:8080, zodat de product owner en het UX-panel het
            kunnen gebruiken.
 
-### E1-F3-01 · docker-compose: backend, frontend en PostgreSQL op 127.0.0.1:8080         [review] [S]
+### E1-F3-01 · docker-compose: backend, frontend en PostgreSQL op 127.0.0.1:8080         [done]   [S]
 Why        Het geheel moet met één commando lokaal draaien (D-08), zodat de product owner en het UX-panel het kunnen
            gebruiken.
 What       docker-compose.yml met de services backend, frontend en db (PostgreSQL met een volume), poort via APP_PORT
@@ -89,7 +89,7 @@ Tests      smoke: health via de stack (/ en /api/health uit deploy.json); struct
            geen geheimen in docker-compose.yml
 Depends    E1-F1-02, E1-F2-01
 
-### E1-F3-02 · README: wat het is en hoe je het start                                    [review] [S]
+### E1-F3-02 · README: wat het is en hoe je het start                                    [done]   [S]
 Why        Er is geen README.md in de root (F-05); een nieuwe ontwikkelaar of redacteur weet niet wat het product is.
 What       README.md in het Nederlands en Engels: wat Toegankelijkheidscheck is en niet is (een automatische scan
            bewijst geen naleving), hoe je het start, de commando's van de checks.
