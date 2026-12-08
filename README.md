@@ -51,7 +51,9 @@ Stoppen met `docker compose down`; de database blijft bewaard in een Docker-volu
 | `crissp/check.sh` | Draait alleen wat de wijzigingen kunnen raken |
 | `crissp/check-all.sh` | De volledige run |
 
-De backendtests starten hun eigen PostgreSQL-container, dus Docker moet draaien. De frontendtests draaien met
+De backendtests starten hun eigen PostgreSQL-container, dus Docker moet draaien. De scan-tests hebben Chromium
+nodig, eenmalig per machine: `python -m playwright install chromium-headless-shell` in de backend-venv, en met sudo
+`apt-get install libatomic1 libnss3 libnspr4 libasound2t64` en `app/backend/.venv/bin/python -m playwright install-deps chromium`. De frontendtests draaien met
 Node 24 (`npm test` in `app/frontend`). Hoe er gewerkt wordt, staat in [crissp/CLAUDE.md](crissp/CLAUDE.md).
 
 ---
@@ -105,5 +107,7 @@ Open **http://127.0.0.1:8081** (or the port in `APP_PORT`). The app is reachable
 | `crissp/check.sh` | Runs only what the changes can affect |
 | `crissp/check-all.sh` | The full run |
 
-The backend tests start their own PostgreSQL container, so Docker must be running. The frontend tests run on Node 24
+The backend tests start their own PostgreSQL container, so Docker must be running. The scan tests need Chromium,
+once per machine: `python -m playwright install chromium-headless-shell` in the backend venv, and with sudo
+`apt-get install libatomic1 libnss3 libnspr4 libasound2t64` and `app/backend/.venv/bin/python -m playwright install-deps chromium`. The frontend tests run on Node 24
 (`npm test` in `app/frontend`). How the work is done is in [crissp/CLAUDE.md](crissp/CLAUDE.md).
